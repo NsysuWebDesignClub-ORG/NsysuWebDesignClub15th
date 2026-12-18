@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <title>115-1 網研期末黑客松｜中山網路程式設計研究社</title>
+    <link rel="icon" type="image/x-icon" href="images/ui/logo.ico">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .white-container {
+            background-color: #fff;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            /* 調整陰影讓區塊更立體一點 */
+            box-sizing: border-box;
+            /* 已移除 border-left */
+        }
+
+        .white-container h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        #navbar-container .navbar { top: 0; padding-top: 8px; }
+        #navbarSupportedContent {
+            justify-items: flex-end;
+            justify-content: flex-end;
+        }
+
+        /* --- 修正連結樣式 --- */
+        /* 只針對不是按鈕 (.btn) 的連結設定顏色，避免衝突 */
+        .white-container a:not(.btn) {
+            color: #3498db;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .white-container a:not(.btn):hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        /* --- 結束修正 --- */
+
+        .sectioner-header {
+            padding-top: 60px;
+            padding-bottom: 20px;
+        }
+
+        .sectioner-header h3 {
+            color: #3498db;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .line {
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: #3498db;
+            margin: 0 auto;
+        }
+
+        .carousel-item { padding: 0; }
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+            background-color: rgba(0, 0, 0, .55);
+            border-radius: 50%;
+        }
+        .task { margin-top: 1.75rem; }
+        .preview {
+            width: 100%;
+            text-align: center;
+            cursor: zoom-in;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: .75rem;
+            background: #f8f9fa;
+            color: #212529;
+        }
+        .preview:hover, .preview:focus-visible { border-color: #3498db; }
+        .preview strong { display: block; margin-top: .75rem; }
+        .preview img, #taskModal img {
+            width: 100%;
+            height: clamp(180px, 23vw, 300px);
+            object-fit: contain;
+        }
+        #taskModal img { height: auto; max-height: 72vh; }
+        .scores {
+            height: 180px;
+            display: flex;
+            align-items: end;
+            gap: 1%;
+            font: bold 13px/2 monospace;
+        }
+        .scores span {
+            flex: 1;
+            text-align: center;
+            background: #226ba3;
+            color: white;
+            border-radius: 4px 4px 0 0;
+        }
+        .scores .below { background: #ac4c22; }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 3px;
+            background: #bacbd8;
+            width: 180px;
+            aspect-ratio: 1;
+            margin: auto;
+            font: bold 40px/1 sans-serif;
+        }
+        .board span { display: grid; place-items: center; background: white; color: #226ba3; }
+        .board .win { color: #ac4c22; background: #ffebd8; }
+        #taskModal .scores { height: 40vh; font-size: clamp(13px, 3vw, 22px); }
+        #taskModal .board { width: min(100%, 50vh); font-size: min(15vw, 10vh); }
+        .output {
+            background: #162c40;
+            color: #e6f5ff;
+            padding: 1rem;
+            margin: 1rem 0 0;
+            border-radius: 8px;
+        }
+        td:first-child { white-space: nowrap; }
+        @media (max-width: 991px) {
+            #navbar-container .navbar > .container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            #navbar-container .navbar-brand { margin: 0; }
+            #navbar-container .navbar-toggler { padding: 4px 8px; }
+            #navbarSupportedContent {
+                max-height: calc(100dvh - 110px);
+                overflow-y: auto;
+            }
+        }
+        @media (max-width: 575px) {
+            .white-container { padding: 16px; margin: 12px 0; }
+            .navbar-brand { font-size: 1rem; }
+            .sectioner-header { padding-top: 32px; }
+        }
+
+        .options-list li {
+            padding: 8px 15px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+        }
+
+        .options-list li strong {
+            color: #3498db;
+            margin-right: 10px;
+        }
+
+        .award-img, #highlights img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        #highlights img { aspect-ratio: 3 / 2; max-height: 75vh; }
+
+        #highlights {
+            margin-bottom: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-container"></div>
+    <script src="js/include.js"></script>
+
+    <br><br><br>
+
+    <div class="container">
+
+        <section id="activity-description">
+            <div class="sectioner-header text-center">
+                <h3>115-1 網研期末黑客松</h3>
+                <span class="line"></span>
+            </div>
+            <div class="white-container">
+                <p class="lead">12 月 15 日，Web 和 C++ 兩班社員在 CM1019 一起吃晚餐、回顧這學期的社課。兩輪 Kahoot 搶答結束後，大家有 40 分鐘把課堂上學到的技巧寫成能運作的程式。</p>
+                <hr>
+
+                <h4><i class="fas fa-info-circle"></i> 活動內容</h4>
+                <p>Web 全端開發與 C++ 的 Kahoot 搶答及程式實作競賽</p>
+
+                <div class="row g-3 mt-4">
+                    <div class="col-md-5">
+                        <div class="p-3 bg-light rounded h-100">
+                            <h4><i class="far fa-calendar-alt"></i> 時間、地點</h4>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><strong>日期：</strong>2026 年 12 月 15 日（二）</li>
+                                <li class="mb-2"><strong>時間：</strong>18:30–21:00</li>
+                                <li><strong>場地：</strong>CM1019</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="p-3 bg-light rounded h-100">
+                            <h4><i class="fas fa-list-ol"></i> 活動流程</h4>
+                            <table class="table table-sm table-borderless mt-2">
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 110px;">18:30 - 19:15</td>
+                                        <td>享用餐點與期末總結</td>
+                                    </tr>
+                                    <tr>
+                                        <td>19:20 - 19:40</td>
+                                        <td>郭家綺講師說明活動，Web Kahoot 競賽（10～15 題）</td>
+                                    </tr>
+                                    <tr>
+                                        <td>19:45 - 20:05</td>
+                                        <td>徐恩澤講師說明活動，C++ Kahoot 競賽（10～15 題）</td>
+                                    </tr>
+                                    <tr>
+                                        <td>20:10 - 20:50</td>
+                                        <td>Web 與 C++ 程式實作競賽</td>
+                                    </tr>
+                                    <tr>
+                                        <td>20:50 - 21:00</td>
+                                        <td>頒獎 + 大合照</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row pt-4">
+                    <div class="col-md-6">
+                        <h4>活動摘要：Web</h4>
+                        <p class="text-secondary small">郭家綺講師｜Web 全端開發入門</p>
+                        <p>社員先用 Kahoot 複習 HTML 表單，再動手製作貼文頁面。從設計欄位、處理送出事件，到把貼文存進資料庫，最後還要能查閱過去的貼文。</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h4>活動摘要：C++</h4>
+                        <p class="text-secondary small">徐恩澤講師｜從零開始寫 C++</p>
+                        <p>社員先用 Kahoot 辨別函式多載的條件，再用一維陣列統計班級成績。第二題把陣列擴充成二維棋盤，考驗大家如何拆分函式、判斷勝負。</p>
+                    </div>
+                </div>
+                <div class="alert alert-secondary mt-3">
+                    <h5>比賽規則</h5>
+                    <ul class="mb-0">
+                        <li>禁止使用 AI 輔助作答。</li>
+                        <li>可參考先前的上課講義與課程資料。</li>
+                        <li>實作競賽由講師依程式碼完成度評分並決定名次。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="question-description">
+            <div class="sectioner-header text-center">
+                <h3>題目舉例說明</h3>
+                <span class="line"></span>
+            </div>
+            <div class="white-container">
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+                    <h4>Web Kahoot 挑戰</h4>
+                    <a href="https://create.kahoot.it/details/efaf8b46-81a5-4791-8d3a-41243b874281"
+                        class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">完整 Kahoot 題目</a>
+                </div>
+                <div class="card bg-light border-0 p-3">
+                    <p><strong>在 HTML 的 <code>&lt;form&gt;</code> 表單中，若要讓使用者輸入的資料能夠被後端接收，需要替表單欄位設定哪一個屬性？</strong></p>
+                    <ul class="options-list list-unstyled mb-0">
+                        <li><strong>A.</strong> name</li>
+                        <li><strong>B.</strong> type</li>
+                        <li><strong>C.</strong> required</li>
+                        <li><strong>D.</strong> value</li>
+                    </ul>
+                </div>
+                <div class="accordion mt-3">
+                    <div class="accordion-item">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#answer0" aria-expanded="false" aria-controls="answer0">查看答案與解析</button>
+                        <div id="answer0" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                <p><strong>正確答案：A. name</strong></p>
+                                瀏覽器送出表單時，會用 <code>name</code> 當作欄位名稱。例如在 <code>&lt;input name="title"&gt;</code> 輸入「社課心得」，後端就能從 <code>title</code> 取得這段文字。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr class="my-4">
+                <h4>Web 實作題型</h4>
+                <p>用後端啟動網站，依序完成下列三個步驟。表單使用 <code>POST</code> 傳送，CSS 和 JavaScript 分別從外部檔案載入。點選圖片可放大。</p>
+                <section class="task">
+                    <h5>1. 設計新增貼文表單</h5>
+                    <p>在天藍色背景上放置白色表單，加入「歷史發布紀錄」按鈕。用戶名稱、標題和內文都必填，前兩欄各限 20 字，內文採 4 列、50 欄，最多 500 字。</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal">
+                                <img loading="lazy" src="images/15th/上學期黑客松/form.png" alt="新增貼文頁面">
+                                <strong>新增貼文頁面</strong>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal">
+                                <img loading="lazy" src="images/15th/上學期黑客松/box-model.png" alt="表單的 CSS 盒模型">
+                                <strong>表單的 CSS 盒模型</strong>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <section class="task">
+                    <h5>2. 驗證欄位並送出貼文</h5>
+                    <p>用 JavaScript 監聽表單的 <code>submit</code> 事件。比較兩種操作結果，填妥後送出會跳出「感謝填寫」，漏填必填欄位時則無法送出。</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal">
+                                <img loading="lazy" src="images/15th/上學期黑客松/submit.gif" alt="填妥表單並送出">
+                                <strong>填妥表單並送出</strong>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal">
+                                <img loading="lazy" src="images/15th/上學期黑客松/validation.gif" alt="漏填欄位時的提示">
+                                <strong>漏填欄位時的提示</strong>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <section class="task">
+                    <h5>3. 查詢歷史發布紀錄</h5>
+                    <p>按下「歷史發布紀錄」後，由後端從資料庫取回貼文。新頁面用 <code>&lt;h2&gt;</code> 顯示標題，每篇依序列出用戶名稱、標題和內文，貼文之間以水平線分隔。</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal">
+                                <img loading="lazy" src="images/15th/上學期黑客松/history.gif" alt="從表單切換到歷史發布紀錄">
+                                <strong>從表單切換到歷史發布紀錄</strong>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <a class="btn btn-primary mt-3" href="https://hackmd.io/@ZgglzsKqSzSLIvl08xkYxg/r1m2sVWe7e"
+                    target="_blank" rel="noopener">在 HackMD 查看 Web 完整實作題目</a>
+            </div>
+            <div class="white-container">
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+                    <h4>C++ Kahoot 挑戰</h4>
+                    <a href="https://create.kahoot.it/share/c/441c0511-4fc0-41d8-8ffd-1f8dc13d289c"
+                        class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">完整 Kahoot 題目</a>
+                </div>
+                <div class="card bg-light border-0 p-3">
+                    <p><strong>如果有兩個函式名稱相同、參數數量與型態也完全一樣，只有「回傳值型態（Return Type）」不同，這算合法的 Function Overloading 嗎？</strong></p>
+                    <ul class="options-list list-unstyled mb-0">
+                        <li><strong>A.</strong> 算，編譯器會自動分辨</li>
+                        <li><strong>B.</strong> 不算，會發生 Compile Error</li>
+                        <li><strong>C.</strong> 算，只要其中一個是 void 就可以</li>
+                        <li><strong>D.</strong> 只有指標型態可以這樣寫</li>
+                    </ul>
+                </div>
+                <div class="accordion mt-3">
+                    <div class="accordion-item">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#answer1" aria-expanded="false" aria-controls="answer1">查看答案與解析</button>
+                        <div id="answer1" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                <p><strong>正確答案：B. 不算，會發生 Compile Error</strong></p>
+                                C++ 無法只靠回傳型態區分多載函式。例如在同一個作用域中，<code>int score(int)</code> 和 <code>double score(int)</code> 的參數完全相同，編譯器會拒絕第二個宣告。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr class="my-4">
+                <h4>C++ 實作題型</h4>
+                <p>兩題共 40 分鐘。用題目提供的資料測試程式，再對照下方的圖解和預期輸出。點選圖解可放大。</p>
+                <div class="row g-4">
+                    <section class="col-lg-6 task">
+                        <h5>1. 班級成績統計器（15 分鐘）</h5>
+                        <p>用迴圈讀取陣列中的 8 筆成績，同時累加總分、更新最高分，並以 60 分為及格門檻統計人數。先把總分轉成 <code>double</code> 再除以人數，才能保留小數。</p>
+                        <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal">
+                            <span class="scores" role="img" aria-label="八人成績依序為 78、92、45、60、88、53、100、67 分">
+                                <span style="height: 78%">78</span>
+                                <span style="height: 92%">92</span>
+                                <span style="height: 45%" class="below">45</span>
+                                <span style="height: 60%">60</span>
+                                <span style="height: 88%">88</span>
+                                <span style="height: 53%" class="below">53</span>
+                                <span style="height: 100%">100</span>
+                                <span style="height: 67%">67</span>
+                            </span>
+                            <strong>60 分算及格，只有 45 分和 53 分未及格</strong>
+                        </button>
+                        <pre class="output">Average Score: 72.875
+Highest Score: 100
+Passed: 6
+Failed: 2</pre>
+                    </section>
+                    <section class="col-lg-6 task">
+                        <h5>2. 井字棋勝負判定（25 分鐘）</h5>
+                        <p>用 1 表示圈、2 表示叉、0 表示空格。分別寫函式檢查橫列、直行和對角線，回傳勝方編號或 0。由 <code>main()</code> 輸出結果，無人連線時再依有無空格判斷遊戲繼續或平手。</p>
+                        <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal">
+                            <span class="board" role="img" aria-label="井字棋盤，叉從右上到左下連成一線">
+                                <span>○</span><span></span><span class="win">×</span>
+                                <span>○</span><span class="win">×</span><span>○</span>
+                                <span class="win">×</span><span>○</span><span></span>
+                            </span>
+                            <strong>右上到左下的三個叉連成一線，玩家 2 獲勝</strong>
+                        </button>
+                        <pre class="output">Player 2 Wins!</pre>
+                    </section>
+                </div>
+                <a class="btn btn-primary mt-3" href="https://hackmd.io/@6vFhHF_6QXaAWHHW_RbWWg/HywL3emxXx"
+                    target="_blank" rel="noopener">在 HackMD 查看 C++ 完整實作題目</a>
+            </div>
+        </section>
+
+        <section id="awards">
+            <div class="sectioner-header text-center">
+                <h3>得獎照片</h3>
+                <span class="line"></span>
+            </div>
+
+            <div class="white-container">
+                <div class="row">
+                    <div class="col-md-6 mb-5">
+                        <h4 class="text-center mb-3">Web Kahoot 得獎</h4>
+                        <div id="awards0" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#awards0" data-bs-slide-to="0"
+                                    class="active"></button>
+                                <button type="button" data-bs-target="#awards0"
+                                    data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#awards0"
+                                    data-bs-slide-to="2"></button>
+                            </div>
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/15th/上學期黑客松/WEB kahoot1.webp" class="d-block w-100 award-img" alt="Web Kahoot 得獎者：吳英綺">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="images/15th/上學期黑客松/WEB kahoot2.webp" class="d-block w-100 award-img" alt="Web Kahoot 得獎者：林立勳">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="images/15th/上學期黑客松/WEB kahoot3.webp" class="d-block w-100 award-img" alt="Web Kahoot 得獎者：劉郁雅">
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" aria-label="上一張" data-bs-target="#awards0"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" aria-label="下一張" data-bs-target="#awards0"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                        <p class="text-center mt-2">得獎名單：吳英綺、林立勳、劉郁雅</p>
+                    </div>
+
+                    <div class="col-md-6 mb-5">
+                        <h4 class="text-center mb-3">C++ Kahoot 得獎</h4>
+                        <div id="awards1" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#awards1" data-bs-slide-to="0"
+                                    class="active"></button>
+                                <button type="button" data-bs-target="#awards1"
+                                    data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#awards1"
+                                    data-bs-slide-to="2"></button>
+                            </div>
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/15th/上學期黑客松/C++ kahoot1.webp" class="d-block w-100 award-img" alt="C++ Kahoot 得獎者：洪晨雅">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="images/15th/上學期黑客松/C++ kahoot2.webp" class="d-block w-100 award-img" alt="C++ Kahoot 得獎者：吳英綺">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="images/15th/上學期黑客松/C++ kahoot3.webp" class="d-block w-100 award-img" alt="C++ Kahoot 得獎者：江子恩">
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" aria-label="上一張" data-bs-target="#awards1"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" aria-label="下一張" data-bs-target="#awards1"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                        <p class="text-center mt-2">得獎名單：洪晨雅、吳英綺、江子恩</p>
+                    </div>
+
+                    <div class="col-md-6 mb-5">
+                        <h4 class="text-center mb-3">Web 實作得獎</h4>
+                        <div id="awards2" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#awards2" data-bs-slide-to="0"
+                                    class="active"></button>
+                                <button type="button" data-bs-target="#awards2"
+                                    data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#awards2"
+                                    data-bs-slide-to="2"></button>
+                            </div>
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/15th/上學期黑客松/Web 實作 1.webp" class="d-block w-100 award-img" alt="Web 實作 得獎者：林立勳">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="images/15th/上學期黑客松/Web 實作 2.webp" class="d-block w-100 award-img" alt="Web 實作 得獎者：吳英綺">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="images/15th/上學期黑客松/Web 實作 3.webp" class="d-block w-100 award-img" alt="Web 實作 得獎者：江子恩">
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" aria-label="上一張" data-bs-target="#awards2"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" aria-label="下一張" data-bs-target="#awards2"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                        <p class="text-center mt-2">得獎名單：林立勳、吳英綺、江子恩</p>
+                    </div>
+
+                    <div class="col-md-6 mb-5">
+                        <h4 class="text-center mb-3">C++ 實作得獎</h4>
+                        <img src="images/15th/上學期黑客松/C++ 實作.webp" class="d-block w-100 award-img" alt="C++ 實作 得獎者：洪晨雅">
+                        <p class="text-center mt-2">得獎名單：洪晨雅</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="highlights">
+            <div class="sectioner-header text-center">
+                <h3>花絮照片</h3>
+                <span class="line"></span>
+            </div>
+            <div id="highlightsCarousel" class="carousel slide white-container" data-bs-ride="carousel">
+                <div class="carousel-inner rounded">
+                    <div class="carousel-item active">
+                        <img src="images/15th/上學期黑客松/大合照.webp" class="d-block w-100" alt="115-1 網研期末黑客松大合照">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/15th/上學期黑客松/花絮照片1.webp" class="d-block w-100" alt="花絮照片">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/15th/上學期黑客松/花絮照片2.webp" class="d-block w-100" alt="花絮照片">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/15th/上學期黑客松/花絮照片3.webp" class="d-block w-100" alt="花絮照片">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/15th/上學期黑客松/花絮照片4.webp" class="d-block w-100" alt="花絮照片">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/15th/上學期黑客松/花絮照片5.webp" class="d-block w-100" alt="花絮照片">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/15th/上學期黑客松/花絮照片6.webp" class="d-block w-100" alt="花絮照片">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/15th/上學期黑客松/花絮照片7.webp" class="d-block w-100" alt="花絮照片">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" aria-label="上一張" data-bs-target="#highlightsCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">上一頁</span>
+                </button>
+                <button class="carousel-control-next" type="button" aria-label="下一張" data-bs-target="#highlightsCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">下一頁</span>
+                </button>
+            </div>
+        </section>
+
+
+    </div>
+    <section class="download section-padding" data-scroll-index='7' id="7" style="position: relative; z-index: 10;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="sectioner-header text-center white">
+                        <h3>歡迎加入網研社!</h3>
+                        <span class="line"></span>
+                        <p class="white">馬上搜尋網研社FB粉專及社團，獲得第一手資訊</p>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="section-content text-center">
+                        <ul class="list-unstyled d-flex justify-content-center"
+                            style="position: relative; z-index: 20;">
+                            <li class="mx-3" data-wow-delay="0.4s">
+                                <a href="https://www.facebook.com/NsysuWpdca" target="_blank"
+                                    style="display: block; position: relative; z-index: 30;">
+                                    <img alt="" src="images/ui/fb_icon.png" style="width:50px; height:50px" />
+                                    <span class="white d-block">粉絲專頁</span>
+                                </a>
+                            </li>
+
+                            <li class="mx-3" data-wow-delay="0.7s">
+                                <a href="https://www.facebook.com/groups/NsysuMisClub" target="_blank"
+                                    style="display: block; position: relative; z-index: 30;">
+                                    <img alt="" src="images/ui/fb_icon.png" style="width:50px; height:50px" />
+                                    <span class="white d-block">FB社團</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <div class="modal fade" id="taskModal" tabindex="-1" aria-labelledby="taskTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="taskTitle" class="modal-title"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body fs-5"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('taskModal').addEventListener('show.bs.modal', event => {
+            const preview = event.relatedTarget;
+            event.target.querySelector('.modal-title').textContent = preview.querySelector('strong').textContent;
+            const visual = preview.querySelector('img, [role="img"]').cloneNode(true);
+            visual.removeAttribute('loading');
+            event.target.querySelector('.modal-body').replaceChildren(visual);
+        });
+
+        // 共用導覽列的手機按鈕使用 Bootstrap 4 屬性，本頁使用 Bootstrap 5。
+        document.getElementById('navbar-container').addEventListener('click', event => {
+            const toggle = event.target.closest('.navbar-toggler[data-toggle="collapse"]');
+            if (toggle) {
+                const menu = document.getElementById('navbarSupportedContent');
+                toggle.setAttribute('aria-expanded', String(!menu.classList.contains('show')));
+                bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).toggle();
+            }
+        });
+    </script>
+</body>
+</html>
