@@ -1,0 +1,202 @@
+{
+  "semester": "115-2",
+  "members": [
+    {
+      "number": "1",
+      "nameBase64": "6Zmz5a625pmo",
+      "department": "資管117",
+      "courses": [
+        "React"
+      ]
+    },
+    {
+      "number": "2",
+      "nameBase64": "5p6X5oCd6Iq4",
+      "department": "資管118",
+      "courses": [
+        "深度學習"
+      ]
+    },
+    {
+      "number": "3",
+      "nameBase64": "5by15b6u5ZKP",
+      "department": "資管117",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "4",
+      "nameBase64": "5p+v57Wc55Sv",
+      "department": "資管118",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "5",
+      "nameBase64": "55m95oiQ5ZCb",
+      "department": "資管118",
+      "courses": [
+        "深度學習"
+      ]
+    },
+    {
+      "number": "6",
+      "nameBase64": "57+B5ZyT6IiS",
+      "department": "資管117",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "7",
+      "nameBase64": "5ZCz6Iux57a6",
+      "department": "資管118",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "8",
+      "nameBase64": "6LO05pix55KH",
+      "department": "資管116",
+      "courses": [
+        "深度學習"
+      ]
+    },
+    {
+      "number": "9",
+      "nameBase64": "6YOt6Iqz5aak",
+      "department": "資管117",
+      "courses": [
+        "React"
+      ]
+    },
+    {
+      "number": "10",
+      "nameBase64": "6Zmz6aGl5LqI",
+      "department": "資管118",
+      "courses": [
+        "深度學習"
+      ]
+    },
+    {
+      "number": "11",
+      "nameBase64": "5p6X6Kmp56mO",
+      "department": "資管117",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "12",
+      "nameBase64": "5rGq5L+K5bu3",
+      "department": "資管118",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "13",
+      "nameBase64": "5pa55pWs5qOg",
+      "department": "資管115",
+      "courses": [
+        "深度學習"
+      ]
+    },
+    {
+      "number": "14",
+      "nameBase64": "6Zmz57Ki5rid",
+      "department": "資管117",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "15",
+      "nameBase64": "5qWK6ZuF5a6J",
+      "department": "資管116",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "16",
+      "nameBase64": "6JSh5Lul5oGp",
+      "department": "資管118",
+      "courses": [
+        "深度學習"
+      ]
+    },
+    {
+      "number": "17",
+      "nameBase64": "5YeM5LqO5am3",
+      "department": "資管117",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "18",
+      "nameBase64": "5ZCz5bKx5bqt",
+      "department": "資管118",
+      "courses": [
+        "React"
+      ]
+    },
+    {
+      "number": "19",
+      "nameBase64": "5by15rid5am3",
+      "department": "資管117",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "20",
+      "nameBase64": "5p2O6JiH5a65",
+      "department": "資管118",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "21",
+      "nameBase64": "6Zmz5L2z5pmo",
+      "department": "資管117",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    },
+    {
+      "number": "22",
+      "nameBase64": "546L6IqK5am3",
+      "department": "資管115",
+      "courses": [
+        "深度學習"
+      ]
+    },
+    {
+      "number": "23",
+      "nameBase64": "6IyD5LqI57a4",
+      "department": "資管118",
+      "courses": [
+        "深度學習",
+        "React"
+      ]
+    }
+  ]
+}

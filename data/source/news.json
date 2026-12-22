@@ -1,0 +1,24 @@
+{
+  "title": "最新消息",
+  "headline": "115-1 網研社開課囉！",
+  "message": "本學期由<span class=\"enc\" data-n=\"5b6Q5oGp5r6k\"></span>同學與<span class=\"enc\" data-n=\"6YOt5a6257a6\"></span>同學分別開設 <br />從零開始寫C++ 與 Web全端開發入門",
+  "slides": [
+    {
+      "image": "images/13th/1132_C.jpg",
+      "alt": "Slide 1"
+    },
+    {
+      "image": "images/13th/pyd1.jpg",
+      "alt": "Slide 2"
+    },
+    {
+      "image": "images/13th/pyW1.jpg",
+      "alt": "Slide 3"
+    },
+    {
+      "image": "images/13th/pyw2.jpg",
+      "alt": "Slide 4"
+    }
+  ],
+  "showSlides": false
+}

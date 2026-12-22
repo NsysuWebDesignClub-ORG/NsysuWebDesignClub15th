@@ -102,7 +102,9 @@
     <div id="navbar-container" class="loading">
         <div class="loading-spinner"></div>
     </div>
+    <script src="js/data-loader.js"></script>
     <script src="js/include.js"></script>
+    <noscript><div class="alert alert-warning text-center">請啟用 JavaScript 以載入網站資料。</div></noscript>
     <br><br><br>
     <div class="container">
         <div class="row">
@@ -121,49 +123,9 @@
             </div>
         </div>
 
-        <div class="row text-center">
-            <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
-                <div class="simple-box">
-                    <h4>第十四屆</h4>
-                    <a href="https://nsysuwebdesignclub-org.github.io/NsysuWebDesignClub14th/index.html" target="_blank"
-                        class="site-link">前往網站 &raquo;</a>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
-                <div class="simple-box">
-                    <h4>第十三屆</h4>
-                    <a href="https://nsysuwebdesignclub-org.github.io/NsysuWebDesignClub13th/index.html" target="_blank"
-                        class="site-link">前往網站 &raquo;</a>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
-                <div class="simple-box">
-                    <h4>第十二屆</h4>
-                    <a href="https://nsysuwebdesignclub-org.github.io/NsysuWebDesignClub12th/index.html" target="_blank"
-                        class="site-link">前往網站 &raquo;</a>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
-                <div class="simple-box">
-                    <h4>第十一屆</h4>
-                    <a href="https://3m0oimglzdaks8uz5dt9ra.on.drv.tw/%E7%B6%B2%E7%A0%94/#club_intro" target="_blank"
-                        class="site-link">前往網站 &raquo;</a>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
-                <div class="simple-box">
-                    <h4>第十屆</h4>
-                    <a href="https://sites.google.com/view/1101wpdc/%E9%A6%96%E9%A0%81" target="_blank"
-                        class="site-link">前往網站 &raquo;</a>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
-                <div class="simple-box">
-                    <h4>第九屆</h4>
-                    <a href="https://sites.google.com/view/1091wpdc/%E9%A6%96%E9%A0%81" target="_blank"
-                        class="site-link">前往網站 &raquo;</a>
-                </div>
-            </div>
+        <div class="row text-center" data-source="history">
+            <template data-repeat="websites"><div class="col-lg-3 col-md-4 col-sm-6 mb-3"><div class="simple-box"><h4 data-text="title"></h4><a data-attr-href="url" target="_blank" class="site-link">前往網站 &raquo;</a></div></div></template>
+
         </div>
 
         <hr class="my-5">
@@ -174,143 +136,37 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-lg-6">
-                <div class="simple-box">
-                    <h4>第八屆</h4>
-                    <ul class="member-list">
-                        <li><span class="role-title">社長</span>陳琨翔</li>
-                        <li><span class="role-title">副社長</span>施怡安</li>
-                        <li><span class="role-title">活動長</span>杜俞萱</li>
-                        <li><span class="role-title">課程長</span>鄭子婷、李欣倪</li>
-                        <li><span class="role-title">資訊長</span>郭家銘、林子紘</li>
-                        <li><span class="role-title">財務長</span>康芸瑄</li>
-                    </ul>
-                </div>
-            </div>
+        <div class="row" data-source="history">
+            <template data-repeat="terms"><div class="col-lg-6"><div class="simple-box">
+  <h4 data-text="title"></h4>
+  <div class="mb-2" data-if="advisor" data-context="advisor"><span class="role-title" data-text="role"></span><span data-name="namesBase64"></span></div>
+  <ul class="member-list" data-if="members"><template data-repeat="members"><li><span class="role-title" data-if="role" data-text="role"></span><span data-name="namesBase64"></span></li></template></ul>
+  <template data-repeat="paragraphs"><p data-attr-class="className" data-text="text"></p></template>
+</div></div></template>
 
-            <div class="col-lg-6">
-                <div class="simple-box">
-                    <h4>第七屆</h4>
-                    <ul class="member-list">
-                        <li><span class="role-title">社長</span>沈書安</li>
-                        <li><span class="role-title">副社長</span>黃靖涵</li>
-                        <li><span class="role-title">活動長</span>何品萱</li>
-                        <li><span class="role-title">課程長</span>郭宗翰、楊雅汝</li>
-                        <li><span class="role-title">資訊長</span>蔡柏毅、劉晉瑋</li>
-                        <li><span class="role-title">財務長</span>吳佩秦</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="simple-box">
-                    <h4>第六屆</h4>
-                    <ul class="member-list">
-                        <li><span class="role-title">社長</span>盧宇涵</li>
-                        <li><span class="role-title">副社長</span>賴冠霖</li>
-                        <li><span class="role-title">活動長</span>陳曦</li>
-                        <li><span class="role-title">課程長</span>張卜方、薛佳恩</li>
-                        <li><span class="role-title">資訊長</span>王品堯、蔡道毅</li>
-                        <li><span class="role-title">財務長</span>陳品蓉</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="simple-box">
-                    <h4>第五屆</h4>
-                    <div class="mb-2"><span class="role-title">指導教授</span>李偉柏教授</div>
-                    <ul class="member-list">
-                        <li><span class="role-title">社長</span>盧宇涵</li>
-                        <li><span class="role-title">副社長</span>賴冠霖</li>
-                        <li><span class="role-title">活動長</span>陳曦</li>
-                        <li><span class="role-title">課程長</span>張卜方、薛佳恩</li>
-                        <li><span class="role-title">資訊長</span>蔡道毅、王品堯</li>
-                        <li><span class="role-title">財務長</span>陳品蓉</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="simple-box">
-                    <h4>第四屆</h4>
-                    <ul class="member-list">
-                        <li>老貓</li>
-                        <li>鄒諺廷</li>
-                        <li>黃升泰</li>
-                        <li>郭庭妤</li>
-                        <li>黃志家</li>
-                        <li>莊般若</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="simple-box">
-                    <h4>第三屆</h4>
-                    <ul class="member-list">
-                        <li><span class="role-title">社長</span>郭珮瑜</li>
-                        <li><span class="role-title">副社長</span>林祖安</li>
-                        <li><span class="role-title">活動長</span>許凱惟</li>
-                        <li><span class="role-title">課程長</span>翁珮玲、曾于瑞</li>
-                        <li><span class="role-title">資訊長</span>羅珮綺、潘虹岳</li>
-                        <li><span class="role-title">財務長</span>鄭盼盼</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="simple-box">
-                    <h4>第二屆</h4>
-                    <ul class="member-list">
-                        <li>李庭葦</li>
-                        <li>王朝暐</li>
-                        <li>王昱掄</li>
-                        <li>曾玉輝</li>
-                        <li>書世祐</li>
-                        <li>黃新晴</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="simple-box">
-                    <h4>初代</h4>
-                    <p class="history-desc">網路程式設計研究社成立於 2012 年 02 月，由國立中山大學資訊管理學系 101
-                        級學生郭軒宇、陳致豪、梁展易、林毓珊、張瑞芬、蔣佳妙、趙珮瑜等人發起，並由黃三益教授、陳嘉玫教授等老師指導。</p>
-                    <p class="history-desc mb-0">本社團的目的在於協助中山資管學生藉由社團的方式，團體學習專案開發、網頁設計等資管必備技能，提早學習與應用課堂外的專業知識。</p>
-                </div>
-            </div>
         </div>
     </div>
 
-    <section class="download section-padding" data-scroll-index='7' id="7" style="margin-top: 40px;">
+    <section class="download section-padding" data-scroll-index="7" id="7" style="margin-top: 40px;" data-source="site" data-scope="contact">
         <div class="container">
             <div class="row">
                 <div class="col-md-12">
                     <div class="sectioner-header text-center white">
-                        <h3>歡迎加入網研社!</h3>
+                        <h3 data-text="title"></h3>
                         <span class="line"></span>
-                        <p class="white">馬上搜尋網研社FB粉專及社團，獲得第一手資訊</p>
+                        <p class="white" data-text="description"></p>
                     </div>
                 </div>
                 <div class="col-md-12">
                     <div class="section-content text-center">
                         <ul>
-                            <li class="wow fadeInUp" data-wow-delay="0.4s">
-                                <a href="https://www.facebook.com/NsysuWpdca" target="_blank">
-                                    <img src="images/ui/fb_icon.png" style="width:50px; height:50px" alt="FB粉絲專頁" />
-                                    <span class="white">粉絲專頁</span>
+                            <template data-repeat="links"><li class="wow fadeInUp" data-attr-data-wow-delay="delay">
+                                <a target="_blank" data-attr-href="url">
+                                    <img style="width:50px; height:50px" data-attr-src="image" data-attr-alt="alt">
+                                    <span class="white" data-text="label"></span>
                                 </a>
-                            </li>
+                            </li></template>
 
-                            <li class="wow fadeInUp" data-wow-delay="0.7s">
-                                <a href="https://www.facebook.com/groups/NsysuMisClub" target="_blank">
-                                    <img src="images/ui/fb_icon.png" style="width:50px; height:50px" alt="FB社團" />
-                                    <span class="white">FB社團</span>
-                                </a>
-                            </li>
                         </ul>
                     </div>
                 </div>
@@ -345,32 +201,8 @@
             });
         });
 
-        $(window).on("scroll", function () {
-            var bodyScroll = $(window).scrollTop(),
-                navbar = $(".navbar");
-
-            if (bodyScroll > 50) {
-                $('.navbar-logo img').attr('src', 'images/ui/logo.jpg');
-                navbar.addClass("nav-scroll");
-            } else {
-                $('.navbar-logo img').attr('src', 'images/ui/logo.jpg');
-                navbar.removeClass("nav-scroll");
-            }
-        });
-
         $(window).on("load", function () {
-            var bodyScroll = $(window).scrollTop(),
-                navbar = $(".navbar");
-
-            if (bodyScroll > 50) {
-                $('.navbar-logo img').attr('src', 'images/ui/logo.jpg');
-                navbar.addClass("nav-scroll");
-            } else {
-                $('.navbar-logo img').attr('src', 'images/ui/logo.jpg');
-                navbar.removeClass("nav-scroll");
-            }
-
-            $.scrollIt({
+        $.scrollIt({
                 easing: 'swing',
                 scrollTime: 900,
                 activeClass: 'active',

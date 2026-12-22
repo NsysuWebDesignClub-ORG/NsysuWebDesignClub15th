@@ -1,0 +1,201 @@
+{
+  "semester": "115-1",
+  "courses": [
+    {
+      "id": "115-1-1",
+      "title": "從零開始寫C++",
+      "titleClass": "classTitle",
+      "teacherNameBase64": "5b6Q5oGp5r6k",
+      "start": "9/29(二)",
+      "timeAndLocation": "每周二 19:00-21:00 CM1019",
+      "summary": "對程式設計感到陌生也沒關係！這不只是一門 C++ 語法教學課，而是從 C++ 出發認識程式設計的基礎課程。課程將從第一個程式開始，循序學習核心語法與概念，不只教「怎麼寫」，也會帶你理解程式如何運作、背後的邏輯，以及「為什麼要這樣寫」。無需基礎，輕鬆學習，一步步建立程式設計思維。",
+      "description": "對程式設計感到陌生也沒關係！這不只是一門 C++ 語法教學課，而是從 C++ 出發認識程式設計的基礎課程。<br>課程將從第一個程式開始，循序學習核心語法與概念，不只教「怎麼寫」，也會帶你理解程式如何運作、背後的邏輯，以及「為什麼要這樣寫」。無需基礎，輕鬆學習，一步步建立程式設計思維。",
+      "logo": "images/15th/C++-logo.webp",
+      "teacherPhoto": "images/15th/CTeacher.webp",
+      "detailUrl": "class/class.html?class=1",
+      "weeks": [
+        {
+          "week": "1",
+          "date": "2026/09/08",
+          "topic": "<b>準備週</b>"
+        },
+        {
+          "week": "2",
+          "date": "2026/09/15",
+          "topic": "<b>準備週</b>"
+        },
+        {
+          "week": "3",
+          "date": "2026/09/22",
+          "topic": "<b>期初大會</b>"
+        },
+        {
+          "week": "4",
+          "date": "2026/09/29",
+          "topic": "c++介紹和第一個c++程式"
+        },
+        {
+          "week": "5",
+          "date": "2026/10/06",
+          "topic": "資料型態和運算"
+        },
+        {
+          "week": "6",
+          "date": "2026/10/13",
+          "topic": "if / else"
+        },
+        {
+          "week": "7",
+          "date": "2026/10/20",
+          "topic": "loop"
+        },
+        {
+          "week": "8",
+          "date": "2026/10/27",
+          "topic": "<b>期中週</b>"
+        },
+        {
+          "week": "9",
+          "date": "2026/11/03",
+          "topic": "array"
+        },
+        {
+          "week": "10",
+          "date": "2026/11/10",
+          "topic": "string"
+        },
+        {
+          "week": "11",
+          "date": "2026/11/17",
+          "topic": "function"
+        },
+        {
+          "week": "12",
+          "date": "2026/11/24",
+          "topic": "pointer"
+        },
+        {
+          "week": "13",
+          "date": "2026/12/01",
+          "topic": "struct / class"
+        },
+        {
+          "week": "14",
+          "date": "2026/12/08",
+          "topic": "複習 / 彈性調整"
+        },
+        {
+          "week": "15",
+          "date": "2026/12/15",
+          "topic": "<b>黑客松</b>"
+        },
+        {
+          "week": "16",
+          "date": "2026/12/22",
+          "topic": "<b>期末週</b>"
+        }
+      ],
+      "materialUrl": "https://drive.google.com/drive/folders/1lkxBiOZHzZSRATcgzIMytTCLyqn-fWqL?usp=sharing",
+      "teacherPrefix": "",
+      "teacherSuffix": " 講師"
+    },
+    {
+      "id": "115-1-2",
+      "title": "Web全端開發入門",
+      "titleClass": "classTitle",
+      "teacherNameBase64": "6YOt5a6257a6",
+      "start": "10/5(一)",
+      "timeAndLocation": "每周一 19:00-21:00 CM1019",
+      "summary": "本課程主要目的是讓沒有網頁設計基礎的同學了解網頁的基本架構與運作方式，並循序漸進學習 HTML、CSS、JavaScript、Flask 與 SQL 等網頁開發技術，建立網頁設計與開發的基礎概念及實作能力。",
+      "description": "本課程主要目的是讓沒有網頁設計基礎的同學了解網頁的基本架構與運作方式，並循序漸進學習 HTML、CSS、JavaScript、Flask 與 SQL 等網頁開發技術，建立網頁設計與開發的基礎概念及實作能力。",
+      "logo": "images/15th/web-logo.webp",
+      "teacherPhoto": "images/15th/webTeacher.webp",
+      "detailUrl": "class/class.html?class=2",
+      "weeks": [
+        {
+          "week": "1",
+          "date": "2026/09/07",
+          "topic": "<b>準備週</b>"
+        },
+        {
+          "week": "2",
+          "date": "2026/09/14",
+          "topic": "<b>準備週</b>"
+        },
+        {
+          "week": "3",
+          "date": "2026/09/21",
+          "topic": "<b>期初大會</b>"
+        },
+        {
+          "week": "4",
+          "date": "2026/09/28",
+          "topic": "<b>放假</b>"
+        },
+        {
+          "week": "5",
+          "date": "2026/10/05",
+          "topic": "網頁架構介紹、HTML"
+        },
+        {
+          "week": "6",
+          "date": "2026/10/12",
+          "topic": "HTML、CSS入門"
+        },
+        {
+          "week": "7",
+          "date": "2026/10/19",
+          "topic": "CSS網頁排版與設計"
+        },
+        {
+          "week": "8",
+          "date": "2026/10/26",
+          "topic": "<b>期中週</b>"
+        },
+        {
+          "week": "9",
+          "date": "2026/11/02",
+          "topic": "進階CSS、JavaScript入門"
+        },
+        {
+          "week": "10",
+          "date": "2026/11/09",
+          "topic": "JavaScript與網頁互動"
+        },
+        {
+          "week": "11",
+          "date": "2026/11/16",
+          "topic": "JavaScript與網頁互動"
+        },
+        {
+          "week": "12",
+          "date": "2026/11/23",
+          "topic": "表單與資料接收"
+        },
+        {
+          "week": "13",
+          "date": "2026/11/30",
+          "topic": "Flask 後端入門"
+        },
+        {
+          "week": "14",
+          "date": "2026/12/07",
+          "topic": "Flask 、資料庫介紹"
+        },
+        {
+          "week": "15",
+          "date": "2026/12/14",
+          "topic": "Flask、SQL"
+        },
+        {
+          "week": "16",
+          "date": "2026/12/21",
+          "topic": "<b>期末週</b>"
+        }
+      ],
+      "materialUrl": "https://drive.google.com/drive/folders/1iQlBOhjqwusp9HClQuxGmG3ZAQ73ShdS?usp=sharing",
+      "teacherPrefix": "",
+      "teacherSuffix": " 講師"
+    }
+  ]
+}
