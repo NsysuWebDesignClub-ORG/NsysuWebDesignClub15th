@@ -1,758 +1,341 @@
 <!doctype html>
-<html>
+<html lang="zh-Hant">
   <head>
+    <meta charset="utf-8" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f1" />
     <title>中山網路程式設計研究社</title>
-    <link rel="icon" type="image/x-icon" href="/images/ui/logo.ico" />
-
-    <link rel="stylesheet" href="css/animate.css" />
-    <link
-      rel="stylesheet"
-      href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css"
-      integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB"
-      crossorigin="anonymous"
-    />
-
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" type="text/css" href="css/style.css" />
-    <link
-      rel="stylesheet"
-      href="https://use.fontawesome.com/releases/v5.1.0/css/all.css"
-      integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt"
-      crossorigin="anonymous"
-    />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <link rel="icon" href="images/ui/logo.jpg" type="image/jpeg" />
-    <link rel="shortcut icon" href="images/ui/logo.jpg" type="image/jpeg" />
+    <link rel="icon" href="images/ui/logo.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <script defer src="js/data-loader.js"></script>
+    <script defer src="js/include.js"></script>
+    <script defer src="js/navigation.js"></script>
+    <script defer src="js/home.js"></script>
   </head>
 
-  <body>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-      crossorigin="anonymous"
-    ></script>
-
+  <body class="home-page">
     <div id="navbar-container" class="loading">
-      <div class="loading-spinner"></div>
+      <div class="loading-spinner" role="status" aria-label="載入導覽列"></div>
     </div>
-    <script src="js/data-loader.js"></script>
-    <script src="js/include.js"></script>
-    <noscript><div class="alert alert-warning text-center">請啟用 JavaScript 以載入網站資料。</div></noscript>
+    <noscript><p class="home-notice">請啟用 JavaScript 以載入網站資料。</p></noscript>
 
-    <section class="video section-padding prelative" data-scroll-index="0" id="0" data-source="news">
-      <div class="container">
-        <div class="row" style="width: 50vw">
-          <div class="col-md-12">
-
-            <div class="sectioner-header text-center">
-              <h3 style="margin-top: 100px" data-text="title"></h3>
-              <span class="line"></span>
-              <p data-text="headline"></p>
-              <p data-rich="message"></p>
-            </div>
-
-            <div class="section-content text-center" data-if="showSlides">
-              <div
-                id="hackathonCarousel"
-                class="carousel slide"
-                data-ride="carousel"
-              >
-
-                <ol class="carousel-indicators"><template data-repeat="slides"><li data-target="#hackathonCarousel" data-index-attr="data-slide-to" data-first-class="active"></li></template></ol>
-
-                <div class="carousel-inner">
-                  <template data-repeat="slides"><div class="carousel-item" data-first-class="active"><img class="d-block" data-attr-src="image" data-attr-alt="alt"></div></template>
-
-                </div>
-
-                <a
-                  class="carousel-control-prev"
-                  href="#hackathonCarousel"
-                  role="button"
-                  data-slide="prev"
-                >
-                  <span
-                    class="carousel-control-prev-icon"
-                    aria-hidden="true"
-                  ></span>
-                  <span class="sr-only">Previous</span>
-                </a>
-                <a
-                  class="carousel-control-next"
-                  href="#hackathonCarousel"
-                  role="button"
-                  data-slide="next"
-                >
-                  <span
-                    class="carousel-control-next-icon"
-                    aria-hidden="true"
-                  ></span>
-                  <span class="sr-only">Next</span>
-                </a>
-              </div>
+    <main>
+      <section class="home-hero" data-scroll-index="0" id="0" aria-labelledby="hero-title">
+        <div class="home-shell hero-layout">
+          <div class="hero-copy">
+            <p class="hero-edition">國立中山大學 · 第十五屆網研社</p>
+            <h1 id="hero-title">一起寫程式，<br /><em>一起做作品。</em></h1>
+            <p class="hero-description">從基礎程式設計、網頁開發到專案實作，在網研社找到學習資源與並肩成長的夥伴。</p>
+            <div class="hero-actions">
+              <a class="home-button" href="#2">探索社課 <span aria-hidden="true">→</span></a>
+              <a class="home-text-link" href="#4">看看活動成果 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
+
+          <figure class="hero-photo" data-source="projects" data-scope="projects.0">
+            <img data-attr-src="image" data-attr-alt="alt" width="4032" height="3024" fetchpriority="high" />
+            <figcaption>
+              <span data-text="title"></span>
+              <a href="#4" aria-label="查看歷屆專案成果">活動回顧 <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="video section-padding prelative" data-source="home" data-scope="professor">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-            <div class="sectioner-header text-center">
-              <h3 data-text="title"></h3>
-              <span class="line"></span>
-              <p data-text="description"></p>
-            </div>
-            <div class="row justify-content-center">
-              <template data-repeat="photos"><div class="col-md-5 text-center"><img data-attr-src="image" data-attr-alt="alt" class="img-fluid rounded professor" style="max-width: 100%"><p style="margin-top: 10px" data-text="caption"></p></div></template>
-
-            </div>
+      <section class="home-news" data-source="news" aria-labelledby="news-title">
+        <div class="home-shell news-layout">
+          <h2 id="news-title" data-text="title"></h2>
+          <div class="news-copy">
+            <h3 data-text="headline"></h3>
+            <p data-rich="message"></p>
           </div>
-        </div>
-      </div>
-    </section>
+          <a class="news-link" href="#2">查看課程資訊 <span aria-hidden="true">→</span></a>
 
-    <section class="about section-padding prelative" data-scroll-index="1" id="1" data-source="home" data-scope="purpose">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-            <div class="sectioner-header text-center">
-              <h3 data-text="title"></h3>
-              <span class="line"></span>
-              <p data-text="description"></p>
-            </div>
-            <div class="section-content text-center">
-              <div class="row">
-                <div class="col-md-4">
-                  <div class="icon-box wow fadeInUp" data-wow-delay="0.2s" data-context="goals.0">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="70"
-                      height="70"
-                      fill="currentColor"
-                      class="bi bi-droplet"
-                      viewBox="0 0 16 16"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M7.21.8C7.69.295 8 0 8 0c.109.363.234.708.371 1.038.812 1.946 2.073 3.35 3.197 4.6C12.878 7.096 14 8.345 14 10a6 6 0 0 1-12 0C2 6.668 5.58 2.517 7.21.8zm.413 1.021A31.25 31.25 0 0 0 5.794 3.99c-.726.95-1.436 2.008-1.96 3.07C3.304 8.133 3 9.138 3 10a5 5 0 0 0 10 0c0-1.201-.796-2.157-2.181-3.7l-.03-.032C9.75 5.11 8.5 3.72 7.623 1.82z"
-                      />
-                      <path
-                        fill-rule="evenodd"
-                        d="M4.553 7.776c.82-1.641 1.717-2.753 2.093-3.13l.708.708c-.29.29-1.128 1.311-1.907 2.87l-.894-.448z"
-                      />
-                    </svg>
-                    <h5 data-text="title"></h5>
-                    <p style="justify-self: center" data-text="description"></p>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="icon-box wow fadeInUp" data-wow-delay="0.4s" data-context="goals.1">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="70"
-                      height="70"
-                      fill="currentColor"
-                      class="bi bi-book"
-                      viewBox="0 0 16 16"
-                    >
-                      <path
-                        d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z"
-                      />
-                    </svg>
-                    <h5 data-text="title"></h5>
-                    <p style="justify-self: center" data-text="description"></p>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="icon-box wow fadeInUp" data-wow-delay="0.6s" data-context="goals.2">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="70"
-                      height="70"
-                      fill="currentColor"
-                      class="bi bi-lightning"
-                      viewBox="0 0 16 16"
-                    >
-                      <path
-                        d="M5.52.359A.5.5 0 0 1 6 0h4a.5.5 0 0 1 .474.658L8.694 6H12.5a.5.5 0 0 1 .395.807l-7 9a.5.5 0 0 1-.873-.454L6.823 9.5H3.5a.5.5 0 0 1-.48-.641l2.5-8.5zM6.374 1 4.168 8.5H7.5a.5.5 0 0 1 .478.647L6.78 13.04 11.478 7H8a.5.5 0 0 1-.474-.658L9.306 1H6.374z"
-                      />
-                    </svg>
-                    <h5 data-text="title"></h5>
-                    <p style="justify-self: center" data-text="description"></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="feature section-padding" data-scroll-index="2" id="2">
-      <div class="container">
-        <div class="row" id="Row2">
-          <div class="col-md-12">
-
-            <div class="sectioner-header text-center">
-              <h3>課程資訊</h3>
-              <span class="line"></span>
-              <p>點選下方按鈕，切換不同學期的課程資訊</p>
-            </div>
-
-            <div class="title-link" data-source="site">
-              <template data-repeat="semesters">
-                <a href="javascript:void(0)" onclick="toggleSemester(this.dataset.semester)" data-attr-data-semester="id" data-display-when="visible" data-text="id"></a>
+          <div id="hackathonCarousel" class="news-carousel" data-if="showSlides" aria-label="最新消息照片">
+            <div class="carousel-inner">
+              <template data-repeat="slides">
+                <figure class="carousel-item" data-first-class="active">
+                  <img data-attr-src="image" data-attr-alt="alt" loading="lazy" />
+                </figure>
               </template>
             </div>
-
-            <div class="semester-content" id="courses-115-1" data-source="courses/115-1"><template data-repeat="courses">
-    <div class="section-content text-center">
-      <div class="row">
-        <a data-attr-href="detailUrl" target="_blank" class="about-btn">
-          <p data-attr-class="titleClass" data-text="title"></p>
-          <div class="logo"><img data-attr-src="logo" class="img-fluid wow fadeInUp"></div>
-          <div class="media single-feature wow fadeInUp" data-wow-delay="0.2s">
-            <div class="media-body text-left">
-              <h4>開課時間: <span data-text="start"></span></h4>
-              <p><span class="enc" data-name="teacherNameBase64"></span>講師 | <span data-text="timeAndLocation"></span></p>
-              <h4>課程介紹</h4>
-              <p data-text="summary"></p>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </template></div>
-
-            <div class="semester-content" id="courses-115-2" style="display: none" data-source="courses/115-2" data-lazy=""><template data-repeat="courses">
-    <div class="section-content text-center">
-      <div class="row">
-        <a data-attr-href="detailUrl" target="_blank" class="about-btn">
-          <p data-attr-class="titleClass" data-text="title"></p>
-          <div class="logo"><img data-attr-src="logo" class="img-fluid wow fadeInUp"></div>
-          <div class="media single-feature wow fadeInUp" data-wow-delay="0.2s">
-            <div class="media-body text-left">
-              <h4>開課時間: <span data-text="start"></span></h4>
-              <p><span class="enc" data-name="teacherNameBase64"></span>講師 | <span data-text="timeAndLocation"></span></p>
-              <h4>課程介紹</h4>
-              <p data-text="summary"></p>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </template></div>
-          </div>
-        </div>
-      </div>
-
-      <script>
-        function toggleSemester(semester) {
-          return SiteData.showGroup(".semester-content", "courses-" + semester, "flex");
-        }
-      </script>
-    </section>
-
-    <section class="records section-padding" id="records" data-source="records" data-visible="published" hidden>
-      <div class="container-fluid" style="max-width: 95%; padding: 0 30px">
-        <div class="row">
-          <div class="col-md-12">
-            <div class="sectioner-header text-center">
-              <h3 data-text="title"></h3>
-              <span class="line"></span>
-              <p data-text="subtitle"></p>
-              <p style="font-size: 15px; color: #555; max-width: 800px; margin: 10px auto 30px auto; line-height: 1.6;" data-text="description"></p>
-            </div>
-            <div class="section-content text-center">
-              <div class="row">
-                <template data-repeat="records">
-                  <div class="col-lg-6 col-md-12 mb-4">
-                    <div class="record-card wow fadeInUp">
-                      <h4 data-text="title"></h4>
-                      <div class="iframe-container">
-                        <iframe data-attr-src="url" width="640" height="480" loading="lazy"></iframe>
-                      </div>
-                    </div>
-                  </div>
+            <div class="carousel-controls">
+              <button type="button" data-carousel-step="-1" aria-label="上一張照片">←</button>
+              <div class="carousel-indicators">
+                <template data-repeat="slides">
+                  <button type="button" data-index-attr="data-carousel-index" data-first-class="active" data-attr-aria-label="alt"></button>
                 </template>
               </div>
+              <button type="button" data-carousel-step="1" aria-label="下一張照片">→</button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="team section-padding" data-scroll-index="3" id="3">
-      <div class="container" id="3container">
-        <div class="row" id="memberRow">
-          <div class="col-md-12">
+      <section class="home-section professor-section" data-source="home" data-scope="professor" aria-labelledby="professor-title">
+        <div class="home-shell professor-layout">
+          <div class="professor-photos">
+            <template data-repeat="photos">
+              <figure>
+                <img data-attr-src="image" data-attr-alt="alt" loading="lazy" />
+                <figcaption data-text="caption"></figcaption>
+              </figure>
+            </template>
+          </div>
+          <div class="professor-copy">
+            <h2 id="professor-title" data-text="title"></h2>
+            <p class="section-intro" data-text="description"></p>
+          </div>
+        </div>
+      </section>
 
-            <div class="sectioner-header text-center" data-source="staff/15th">
-              <h3 data-text="heading"></h3>
-              <span class="line"></span>
-              <p data-text="subtitle"></p>
+      <section class="home-section purpose-section" data-scroll-index="1" id="1" data-source="home" data-scope="purpose">
+        <div class="home-shell section-split">
+          <header class="section-heading">
+            <h2 data-text="title"></h2>
+            <p class="section-intro" data-text="description"></p>
+          </header>
+          <div class="purpose-list">
+            <template data-repeat="goals">
+              <article class="purpose-row">
+                <h3 data-text="title"></h3>
+                <p data-text="description"></p>
+              </article>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section course-section" data-scroll-index="2" id="2" aria-labelledby="courses-title">
+        <div class="home-shell">
+          <header class="section-header">
+            <div>
+              <h2 id="courses-title">課程資訊</h2>
+              <p class="section-intro">點選不同學期，查看社課介紹與開課時間。</p>
             </div>
-
-            <div class="section-content text-center" data-source="staff/15th"><template data-repeat="rows"><div class="row"><template data-repeat="members">
-  <div class="col-md-3"><div class="team-detail wow bounce" data-attr-data-wow-delay="delay">
-    <img data-attr-src="image" class="img-fluid"><h4 data-text="role"></h4><p><span class="enc" data-name="nameBase64"></span></p>
-  </div></div>
-</template></div></template></div>
-
-            <div class="title-link" data-source="site">
+            <div class="home-switcher" data-source="site" data-switch-group="courses" data-active-value="115-1" role="group" aria-label="課程學期">
               <template data-repeat="semesters">
-                <a href="javascript:void(0)" onclick="toggleMember(this.dataset.semester)" data-attr-data-semester="id" data-display-when="visible"><span data-text="id"></span>社課報名名單</a>
+                <button type="button" data-attr-data-value="id" data-display-when="visible" data-text="id" aria-pressed="false"></button>
               </template>
             </div>
+          </header>
 
-            <div id="member-115-1" data-source="members/115-1">
-              <div class="wrap">
-                <table id="member">
-                  <thead>
-                    <tr>
-                      <th>編號</th>
-                      <th>姓名</th>
-                      <th>系級</th>
-                      <th>報名課程</th>
-                    </tr>
-                  </thead>
-                  <tbody><template data-repeat="members"><tr><td data-text="number"></td><td><span class="enc" data-name="nameBase64"></span></td><td data-text="department"></td><td data-list="courses"></td></tr></template></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div id="member-115-2" style="display: none" data-source="members/115-2" data-lazy="">
-              <div class="wrap">
-                <table id="member">
-                  <thead>
-                    <tr>
-                      <th>編號</th>
-                      <th>姓名</th>
-                      <th>系級</th>
-                      <th>報名課程</th>
-                    </tr>
-                  </thead>
-                  <tbody><template data-repeat="members"><tr><td data-text="number"></td><td><span class="enc" data-name="nameBase64"></span></td><td data-text="department"></td><td data-list="courses"></td></tr></template></tbody>
-                </table>
-              </div>
-            </div>
+          <div class="course-list" id="courses-115-1" data-home-panel="courses" data-source="courses/115-1">
+            <template data-repeat="courses">
+              <a class="course-row" data-attr-href="detailUrl" target="_blank" rel="noopener">
+                <div class="course-image"><img data-attr-src="logo" alt="" loading="lazy" /></div>
+                <div class="course-copy">
+                  <h3 data-text="title"></h3>
+                  <p class="course-meta"><span>開課 <span data-text="start"></span></span><span><span class="enc" data-name="teacherNameBase64"></span> 講師</span><span data-text="timeAndLocation"></span></p>
+                  <p data-text="summary"></p>
+                </div>
+                <span class="course-link">課程詳情 <span aria-hidden="true">↗</span></span>
+              </a>
+            </template>
+          </div>
+          <div class="course-list" id="courses-115-2" data-home-panel="courses" data-source="courses/115-2" data-lazy style="display: none">
+            <template data-repeat="courses">
+              <a class="course-row" data-attr-href="detailUrl" target="_blank" rel="noopener">
+                <div class="course-image"><img data-attr-src="logo" alt="" loading="lazy" /></div>
+                <div class="course-copy">
+                  <h3 data-text="title"></h3>
+                  <p class="course-meta"><span>開課 <span data-text="start"></span></span><span><span class="enc" data-name="teacherNameBase64"></span> 講師</span><span data-text="timeAndLocation"></span></p>
+                  <p data-text="summary"></p>
+                </div>
+                <span class="course-link">課程詳情 <span aria-hidden="true">↗</span></span>
+              </a>
+            </template>
           </div>
         </div>
-      </div>
+      </section>
 
-      <script>
-        function toggleMember(semester) {
-          return SiteData.showGroup('[id^="member-"][data-source]', "member-" + semester, "block");
-        }
-      </script>
-    </section>
-
-    <section class="testimonial section-padding" data-scroll-index="4" id="4" data-source="projects">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-            <div class="sectioner-header text-center white">
-              <h3>專案成果</h3>
-              <span class="line"></span>
-              <p class="white">歷屆期末活動</p>
+      <section class="home-section records-section" id="records" data-source="records" data-visible="published" hidden>
+        <div class="home-shell">
+          <header class="section-header">
+            <div>
+              <h2 data-text="title"></h2>
+              <h3 data-text="subtitle"></h3>
+              <p class="section-intro" data-text="description"></p>
             </div>
-            <div class="section-content">
-              <div class="row"><template data-repeat="projects"><div class="col-md-6"><div class="container">
-  <div class="image-cell"><img data-attr-src="image" data-attr-alt="alt"></div>
-  <div class="title"><h4 data-text="title"></h4></div>
-  <p data-rich="description"></p>
-  <a data-if="url" class="history-btn" data-attr-href="url" target="_blank" rel="noopener" data-attr-aria-label="ariaLabel">前往</a>
-</div></div></template></div>
-            </div>
+          </header>
+          <div class="record-list">
+            <template data-repeat="records">
+              <article>
+                <h3 data-text="title"></h3>
+                <iframe data-attr-src="url" data-attr-title="title" width="640" height="480" loading="lazy"></iframe>
+              </article>
+            </template>
           </div>
         </div>
-      </div>
-    </section>
-    <style>
-      /* 黑客松的style */
-      .testimonial {
-        background: #c1af96 !important;
-      }
+      </section>
 
-      #3 .section-content .row {
-        gap: 3px;
-      }
-
-      .row {
-        display: flex;
-        justify-content: center;
-      }
-
-      #memberRow.row {
-        width: 80% !important;
-      }
-
-      .col-md-6 {
-        width: 45% !important;
-        /* margin: 0vh 0vh 3vh 0px; */
-        background-color: #e3d5c1;
-        border-radius: 10px;
-        margin: 1vw 1vw !important;
-      }
-
-      .container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 0px 0px 0px;
-      }
-
-      .container .title h4 {
-        margin: 1vh 0vh;
-      }
-
-      .container p {
-        margin: 1vh 0vh;
-        /* max-width: 80%; */
-        font-size: large;
-      }
-
-      .container .history-btn {
-        margin: 3vh;
-      }
-
-      #Row2 {
-        margin-left: 10% !important;
-        margin-right: 10% !important;
-      }
-
-      #courses-115-1,
-      #courses-115-2 {
-        display: flex;
-        justify-content: space-between;
-      }
-
-      #courses-115-1 .section-content,
-      #courses-115-2 .section-content {
-        max-width: 45%;
-      }
-
-      .experienceTitle {
-        width: 100%;
-        text-align: center;
-        font-size: 22px !important;
-        padding: 8px;
-        margin-block-start: 0 !important;
-        margin-block-end: 0 !important;
-        background-color: #d6b871d3;
-      }
-    </style>
-
-    <section class="faq section-padding prelative" data-scroll-index="5" id="5">
-      <div class="container">
-        <div class="row">
-          <div class="sectioner-header text-center">
-            <h3>社員與幹部的參與心得</h3>
-            <span class="line"></span>
-          </div>
-
-          <div class="title-link" data-source="site">
-            <template data-repeat="experienceYears">
-              <a href="javascript:void(0)" onclick="ExperienceChange(this.dataset.year)" data-attr-data-year="year"><span data-text="year"></span>學年度</a>
+      <section class="home-section team-section" data-scroll-index="3" id="3">
+        <div class="home-shell">
+          <header class="section-header" data-source="staff/15th">
+            <div>
+              <h2 data-text="heading"></h2>
+              <p class="section-intro" data-text="subtitle"></p>
+            </div>
+          </header>
+          <div class="staff-list" data-source="staff/15th">
+            <template data-repeat="rows">
+              <div class="staff-row">
+                <template data-repeat="members">
+                  <article class="staff-person">
+                    <img data-attr-src="image" data-attr-alt="role" loading="lazy" />
+                    <div class="staff-name">
+                      <h3 data-text="role"></h3>
+                      <p class="enc" data-name="nameBase64"></p>
+                    </div>
+                  </article>
+                </template>
+              </div>
             </template>
           </div>
 
-          <div id="ExperienceChange114" class="col-md-6" style="
-              width: 90% !important;
-              padding: 0 !important;
-              overflow-x: hidden;
-            " data-source="experiences/114">
-            <p class="experienceTitle"><span data-text="year"></span>學年度參與心得</p>
-            <div class="section-content">
-
-              <div
-                class="role-link"
-                style="text-align: center; margin-bottom: 12px"
-              >
-                <a
-                  href="javascript:void(0)"
-                  onclick="ExperienceRoleChange('staff')"
-                  class="active"
-                  >幹部心得（<span data-text="staff.length"></span>位）</a>
-                <a
-                  href="javascript:void(0)"
-                  onclick="ExperienceRoleChange('member')"
-                  >社員心得（<span data-text="members.length"></span>位）</a>
+          <div class="member-section">
+            <header class="section-header member-header">
+              <h3>社課報名名單</h3>
+              <div class="home-switcher" data-source="site" data-switch-group="members" data-active-value="115-1" role="group" aria-label="報名名單學期">
+                <template data-repeat="semesters">
+                  <button type="button" data-attr-data-value="id" data-display-when="visible" data-text="id" aria-pressed="false"></button>
+                </template>
               </div>
-              <div id="ExperienceRoleStaff" class="row"><template data-repeat="staff"><div class="col-md-6 faq-content wow fadeInUp" data-attr-data-wow-delay="delay">
-  <h4><span class="enc" data-name="nameBase64"></span></h4><p data-rich="content"></p>
-</div></template></div>
-              <div id="ExperienceRoleMember" class="row" style="display: none"><template data-repeat="members"><div class="col-md-6 faq-content wow fadeInUp" data-attr-data-wow-delay="delay">
-  <h4><span class="enc" data-name="nameBase64"></span></h4><p data-rich="content"></p>
-</div></template></div>
+            </header>
+            <div id="member-115-1" data-home-panel="members" data-source="members/115-1">
+              <div class="member-table-wrap" tabindex="0" role="region" aria-label="115-1 社課報名名單">
+                <table class="member-table">
+                  <thead><tr><th>編號</th><th>姓名</th><th>系級</th><th>報名課程</th></tr></thead>
+                  <tbody>
+                    <template data-repeat="members">
+                      <tr><td data-text="number"></td><td class="enc" data-name="nameBase64"></td><td data-text="department"></td><td data-list="courses"></td></tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
-
-          <div id="ExperienceChange113" class="col-md-6" style="
-              width: 90% !important;
-              padding: 0 !important;
-              overflow-x: hidden;
-            " data-source="experiences/113" data-lazy="">
-            <p class="experienceTitle"><span data-text="year"></span>學年度參與心得</p>
-            <div class="section-content">
-              <div class="row"><template data-repeat="entries"><div class="col-md-6 faq-content wow fadeInUp" data-attr-data-wow-delay="delay">
-  <h4><span class="enc" data-name="nameBase64"></span></h4><p data-rich="content"></p>
-</div></template></div>
-            </div>
-          </div>
-
-          <div id="ExperienceChange112" class="col-md-6" style="
-              width: 90% !important;
-              padding: 0 !important;
-              overflow-x: hidden;
-            " data-source="experiences/112" data-lazy="">
-            <p class="experienceTitle"><span data-text="year"></span>學年度參與心得</p>
-
-            <div class="section-content">
-              <div class="row"><template data-repeat="entries"><div class="col-md-6 faq-content wow fadeInUp" data-attr-data-wow-delay="delay">
-  <h4><span class="enc" data-name="nameBase64"></span></h4><p data-rich="content"></p>
-</div></template></div>
-            </div>
-          </div>
-
-          <div id="ExperienceChange111" class="col-md-6" style="
-              width: 90% !important;
-              padding: 0 !important;
-              overflow-x: hidden;
-            " data-source="experiences/111" data-lazy="">
-            <p class="experienceTitle"><span data-text="year"></span>學年度參與心得</p>
-            <div class="section-content">
-              <div class="row"><template data-repeat="entries"><div class="col-md-6 faq-content wow fadeInUp" data-attr-data-wow-delay="delay">
-  <h4><span class="enc" data-name="nameBase64"></span></h4><p data-rich="content"></p>
-</div></template></div>
+            <div id="member-115-2" data-home-panel="members" data-source="members/115-2" data-lazy style="display: none">
+              <div class="member-table-wrap" tabindex="0" role="region" aria-label="115-2 社課報名名單">
+                <table class="member-table">
+                  <thead><tr><th>編號</th><th>姓名</th><th>系級</th><th>報名課程</th></tr></thead>
+                  <tbody>
+                    <template data-repeat="members">
+                      <tr><td data-text="number"></td><td class="enc" data-name="nameBase64"></td><td data-text="department"></td><td data-list="courses"></td></tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-    <script>
-      document.getElementById("ExperienceChange111").style.display = "none";
-      document.getElementById("ExperienceChange112").style.display = "none";
-      document.getElementById("ExperienceChange113").style.display = "none";
-      function ExperienceChange(semester) {
-        return SiteData.showGroup('[id^="ExperienceChange"][data-source]', "ExperienceChange" + semester, "block");
-      }
+      </section>
 
-      // 114學年度：幹部心得 / 社員心得 切換
-      async function ExperienceRoleChange(role) {
-        await SiteData.hydrate(document.getElementById("ExperienceChange114"));
-        const staff = document.getElementById("ExperienceRoleStaff");
-        const member = document.getElementById("ExperienceRoleMember");
-        staff.style.display = role === "staff" ? "flex" : "none";
-        member.style.display = role === "member" ? "flex" : "none";
-        // WOW.js 不會處理初始 display:none 的元素，切換顯示時強制可見
-        const shown = role === "staff" ? staff : member;
-        shown.querySelectorAll(".wow").forEach((el) => {
-          el.style.visibility = "visible";
-          el.style.opacity = "1";
-        });
-        document
-          .querySelectorAll(".role-link a")
-          .forEach((a) => a.classList.remove("active"));
-        const idx = role === "staff" ? 0 : 1;
-        document.querySelectorAll(".role-link a")[idx].classList.add("active");
-      }
-    </script>
+      <section class="home-section projects-section" data-scroll-index="4" id="4" data-source="projects" aria-labelledby="projects-title">
+        <div class="home-shell">
+          <header class="section-header">
+            <div>
+              <h2 id="projects-title">專案成果</h2>
+              <p class="section-intro">歷屆期末活動</p>
+            </div>
+          </header>
+          <div class="project-list">
+            <template data-repeat="projects">
+              <article class="project-row" data-first-class="project-featured">
+                <img data-attr-src="image" data-attr-alt="alt" loading="lazy" />
+                <div class="project-copy">
+                  <h3 data-text="title"></h3>
+                  <p data-rich="description"></p>
+                  <a class="home-text-link" data-if="url" data-attr-href="url" data-attr-aria-label="ariaLabel" target="_blank" rel="noopener">查看活動 <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+            </template>
+          </div>
+        </div>
+      </section>
 
-    <section class="download section-padding" data-scroll-index="7" id="7" data-source="site" data-scope="contact">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-            <div class="sectioner-header text-center white">
-              <h3 data-text="title"></h3>
-              <span class="line"></span>
-              <p class="white" data-text="description"></p>
+      <section class="home-section experience-section" data-scroll-index="5" id="5" aria-labelledby="experience-title">
+        <div class="home-shell">
+          <header class="section-header">
+            <h2 id="experience-title">社員與幹部的參與心得</h2>
+            <div class="home-switcher" data-source="site" data-switch-group="experiences" data-active-value="114" role="group" aria-label="心得學年度">
+              <template data-repeat="experienceYears">
+                <button type="button" data-attr-data-value="year" aria-pressed="false"><span data-text="year"></span> 學年度</button>
+              </template>
+            </div>
+          </header>
+
+          <div id="ExperienceChange114" data-home-panel="experiences" data-source="experiences/114">
+            <div class="experience-header">
+              <h3><span data-text="year"></span> 學年度參與心得</h3>
+              <div class="home-switcher role-switcher" data-switch-group="roles" data-active-value="staff" role="group" aria-label="心得類別">
+                <button type="button" data-value="staff" aria-pressed="true">幹部心得（<span data-text="staff.length"></span> 位）</button>
+                <button type="button" data-value="member" aria-pressed="false">社員心得（<span data-text="members.length"></span> 位）</button>
+              </div>
+            </div>
+            <div class="experience-list" id="ExperienceRoleStaff" data-role-panel="staff">
+              <template data-repeat="staff">
+                <article class="experience-row"><h4 class="enc" data-name="nameBase64"></h4><p data-rich="content"></p></article>
+              </template>
+            </div>
+            <div class="experience-list" id="ExperienceRoleMember" data-role-panel="member" style="display: none">
+              <template data-repeat="members">
+                <article class="experience-row"><h4 class="enc" data-name="nameBase64"></h4><p data-rich="content"></p></article>
+              </template>
             </div>
           </div>
-          <div class="col-md-12">
-            <div class="section-content text-center">
-              <ul>
-                <template data-repeat="links"><li class="wow fadeInUp" data-attr-data-wow-delay="delay">
-                  <a target="_blank" data-attr-href="url">
-                    <img style="width: 50px; height: 50px" data-attr-src="image">
-                    <span class="white" data-text="label"></span>
-                  </a>
-                </li></template>
 
-              </ul>
+          <div id="ExperienceChange113" data-home-panel="experiences" data-source="experiences/113" data-lazy style="display: none">
+            <div class="experience-header">
+              <h3><span data-text="year"></span> 學年度參與心得</h3>
+            </div>
+            <div class="experience-list">
+              <template data-repeat="entries">
+                <article class="experience-row"><h4 class="enc" data-name="nameBase64"></h4><p data-rich="content"></p></article>
+              </template>
+            </div>
+          </div>
+          <div id="ExperienceChange112" data-home-panel="experiences" data-source="experiences/112" data-lazy style="display: none">
+            <div class="experience-header">
+              <h3><span data-text="year"></span> 學年度參與心得</h3>
+            </div>
+            <div class="experience-list">
+              <template data-repeat="entries">
+                <article class="experience-row"><h4 class="enc" data-name="nameBase64"></h4><p data-rich="content"></p></article>
+              </template>
+            </div>
+          </div>
+          <div id="ExperienceChange111" data-home-panel="experiences" data-source="experiences/111" data-lazy style="display: none">
+            <div class="experience-header">
+              <h3><span data-text="year"></span> 學年度參與心得</h3>
+            </div>
+            <div class="experience-list">
+              <template data-repeat="entries">
+                <article class="experience-row"><h4 class="enc" data-name="nameBase64"></h4><p data-rich="content"></p></article>
+              </template>
             </div>
           </div>
         </div>
+      </section>
+    </main>
+
+    <footer class="home-contact" data-scroll-index="7" id="7" data-source="site" data-scope="contact">
+      <div class="home-shell contact-layout">
+        <div>
+          <h2 data-text="title"></h2>
+          <p data-text="description"></p>
+        </div>
+        <div class="contact-links">
+          <template data-repeat="links">
+            <a target="_blank" rel="noopener" data-attr-href="url">
+              <img data-attr-src="image" alt="" width="28" height="28" loading="lazy" />
+              <span data-text="label"></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </template>
+        </div>
       </div>
-    </section>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-    <script
-      src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"
-      integrity="sha384-smHYKdLADwkXOn1EmN1qk/HfnUcbVRZyYmZ4qpPea6sjB/pTJ0euyQp0Mk8ck+5T"
-      crossorigin="anonymous"
-    ></script>
-
-    <script src="js/scrollIt.min.js"></script>
-    <script src="js/wow.min.js"></script>
-    <script>
-      wow = new WOW();
-      wow.init();
-      $(document).ready(function (e) {
-        // 加上此讓前往按鈕得以點按
-        //element.addEventListener('touchmove', yourTouchMoveHandler, { passive: true });
-
-        $("#video-icon").on("click", function (e) {
-          e.preventDefault();
-          $(".video-popup").css("display", "flex");
-          $(".iframe-src").slideDown();
-        });
-        $(".video-popup").on("click", function (e) {
-          var $target = e.target.nodeName;
-          var video_src = $(this).find("iframe").attr("src");
-          if ($target != "IFRAME") {
-            $(".video-popup").fadeOut();
-            $(".iframe-src").slideUp();
-            $(".video-popup iframe").attr("src", " ");
-            $(".video-popup iframe").attr("src", video_src);
-          }
-        });
-
-        //	$('.slider').bxSlider({
-        //pager: false
-        //	});
-      });
-      $(window).on("load", function () {
-        $.scrollIt({
-          easing: "swing", // the easing function for animation
-          scrollTime: 900, // how long (in ms) the animation takes
-          activeClass: "active", // class given to the active nav element
-          onPageChange: null, // function(pageIndex) that is called when page is changed
-          topOffset: -63,
-        });
-      });
-    </script>
+    </footer>
   </body>
 </html>
-
-<style>
-  .title-link a {
-    text-decoration: none;
-    color: black;
-    font-weight: bold;
-    font-size: 20px;
-    padding: 5px 15px;
-    margin: 0 5px;
-    border: 2px solid #123962;
-    border-radius: 10px;
-    transition: all 0.3s;
-  }
-
-  .title-link a:hover {
-    background-color: #123962;
-    color: #fff;
-  }
-
-  /* 幹部心得 / 社員心得 切換按鈕（金色系，與學年度按鈕區隔） */
-  .role-link a {
-    display: inline-block;
-    text-decoration: none;
-    color: #8a6d2b;
-    font-weight: bold;
-    font-size: 17px;
-    padding: 5px 18px;
-    margin: 0 6px;
-    border: 2px solid #d6b871;
-    border-radius: 20px;
-    background-color: #fff;
-    cursor: pointer;
-    transition: all 0.3s;
-  }
-
-  .role-link a:hover {
-    background-color: #d6b871;
-    color: #fff;
-  }
-
-  .role-link a.active {
-    background-color: #d6b871;
-    color: #fff;
-    border-color: #b89745;
-  }
-</style>
-
-<style>
-  .professor {
-    margin: 20px 0px;
-  }
-
-  /* 調整箭頭位置：離左右邊各留 30px 空間 */
-  .carousel-control-prev,
-  .carousel-control-next {
-    width: 50px;
-    height: 50px;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
-    /* 加入深色半透明背景讓箭頭更明顯 */
-    border-radius: 50%;
-  }
-
-  /* 左箭頭位置靠左一點 */
-  .carousel-control-prev {
-    left: 30px;
-  }
-
-  /* 右箭頭位置靠右一點 */
-  .carousel-control-next {
-    right: 30px;
-  }
-
-  /* 自訂箭頭圖示為白色 */
-  .carousel-control-prev-icon,
-  .carousel-control-next-icon {
-    background-image: none;
-    /* 移除 Bootstrap 原生箭頭 */
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* 使用 Unicode 自訂箭頭文字 */
-  .carousel-control-prev-icon::before,
-  .carousel-control-next-icon::before {
-    content: "‹";
-    /* 左箭頭 */
-    font-size: 30px;
-    color: white;
-  }
-
-  .carousel-control-next-icon::before {
-    content: "›";
-    /* 右箭頭 */
-  }
-</style>
-
-<script>
-  // Event delegation also covers images rendered asynchronously.
-  document.addEventListener("contextmenu", event => {
-    if (event.target.matches("img")) event.preventDefault();
-  });
-  document.addEventListener("dragstart", event => {
-    if (event.target.matches("img")) event.preventDefault();
-  });
-</script>

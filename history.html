@@ -1,216 +1,93 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-    <meta name="robots" content="noindex, nofollow">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f1" />
     <title>中山網路程式設計研究社 | 歷屆網研</title>
-    <link rel="icon" type="image/x-icon" href="/images/ui/logo.ico">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.css">
-    <link rel="stylesheet" href="css/animate.css">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css"
-        integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB" crossorigin="anonymous">
-
-    <link rel="stylesheet" type="text/css" href="css/style.css" />
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css"
-        integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <style>
-        .simple-box {
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            padding: 20px;
-            margin-bottom: 25px;
-            background-color: #fafafa;
-            height: 100%;
-        }
-
-        .simple-box h4 {
-            color: #01295c;
-            /* 使用原本的深藍主色 */
-            border-bottom: 2px solid #01295c;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-            font-weight: 600;
-        }
-
-        .site-link {
-            display: inline-block;
-            margin-top: 10px;
-            color: #01295c;
-            text-decoration: none;
-            font-weight: bold;
-            border: 1px solid #01295c;
-            padding: 5px 15px;
-            border-radius: 3px;
-            transition: 0.2s;
-        }
-
-        .site-link:hover {
-            background-color: #01295c;
-            color: #fff;
-            text-decoration: none;
-        }
-
-        .member-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .member-list li {
-            display: inline-block;
-            margin-right: 15px;
-            margin-bottom: 10px;
-            font-size: 15px;
-            color: #333;
-        }
-
-        .role-title {
-            font-weight: bold;
-            color: #01295c;
-            margin-right: 5px;
-        }
-
-        .section-title {
-            margin-top: 40px;
-            margin-bottom: 20px;
-            color: #333;
-            font-weight: bold;
-            border-left: 5px solid #01295c;
-            padding-left: 15px;
-            text-align: left;
-        }
-
-        .history-desc {
-            line-height: 1.8;
-            color: #444;
-            text-align: justify;
-        }
-
-        .col-lg-6 {
-            margin: 10px 0px;
-        }
-    </style>
-</head>
-
-<body>
-
+    <link rel="icon" href="images/ui/logo.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script defer src="js/data-loader.js"></script>
+    <script defer src="js/include.js"></script>
+    <script defer src="js/navigation.js"></script>
+  </head>
+  <body class="detail-page history-page">
     <div id="navbar-container" class="loading">
-        <div class="loading-spinner"></div>
+      <div class="loading-spinner" role="status" aria-label="載入導覽列"></div>
     </div>
-    <script src="js/data-loader.js"></script>
-    <script src="js/include.js"></script>
-    <noscript><div class="alert alert-warning text-center">請啟用 JavaScript 以載入網站資料。</div></noscript>
-    <br><br><br>
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="sectioner-header text-center">
-                    <h3>國立中山大學 網路程式設計研究社</h3>
-                    <span class="line"></span>
-                    <p>歷屆網研</p>
+    <noscript><p class="home-notice">請啟用 JavaScript 以載入網站資料。</p></noscript>
+
+    <main>
+      <header class="page-intro">
+        <div class="home-shell page-intro-layout">
+          <div>
+            <p class="hero-edition">國立中山大學網路程式設計研究社</p>
+            <h1>歷屆網研</h1>
+          </div>
+          <nav class="page-jump" aria-label="歷屆網研導覽">
+            <a href="#websites">歷屆網站 <span aria-hidden="true">↓</span></a>
+            <a href="#terms">歷屆幹部名單 <span aria-hidden="true">↓</span></a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="home-section history-websites" id="websites" data-source="history" aria-labelledby="websites-title">
+        <div class="home-shell archive-layout">
+          <h2 id="websites-title">歷屆網站</h2>
+          <div class="archive-links">
+            <template data-repeat="websites">
+              <a class="archive-link" data-attr-href="url" target="_blank" rel="noopener">
+                <h3 data-text="title"></h3>
+                <span>前往網站 <span aria-hidden="true">↗</span></span>
+              </a>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section history-terms" id="terms" data-source="history" aria-labelledby="terms-title">
+        <div class="home-shell">
+          <header class="section-header"><h2 id="terms-title">歷屆幹部名單</h2></header>
+          <div class="term-list">
+            <template data-repeat="terms">
+              <article class="term-row">
+                <h3 data-text="title"></h3>
+                <div class="term-content">
+                  <p class="term-advisor" data-if="advisor" data-context="advisor"><span class="role-title" data-text="role"></span><span data-name="namesBase64"></span></p>
+                  <ul class="term-members" data-if="members">
+                    <template data-repeat="members">
+                      <li><span class="role-title" data-if="role" data-text="role"></span><span data-name="namesBase64"></span></li>
+                    </template>
+                  </ul>
+                  <template data-repeat="paragraphs">
+                    <p data-attr-class="className" data-text="text"></p>
+                  </template>
                 </div>
-            </div>
+              </article>
+            </template>
+          </div>
         </div>
+      </section>
+    </main>
 
-        <div class="row">
-            <div class="col-12">
-                <h3 class="section-title">歷屆網站</h3>
-            </div>
+    <footer class="home-contact" data-scroll-index="7" id="7" data-source="site" data-scope="contact">
+      <div class="home-shell contact-layout">
+        <div>
+          <h2 data-text="title"></h2>
+          <p data-text="description"></p>
         </div>
-
-        <div class="row text-center" data-source="history">
-            <template data-repeat="websites"><div class="col-lg-3 col-md-4 col-sm-6 mb-3"><div class="simple-box"><h4 data-text="title"></h4><a data-attr-href="url" target="_blank" class="site-link">前往網站 &raquo;</a></div></div></template>
-
+        <div class="contact-links">
+          <template data-repeat="links">
+            <a target="_blank" rel="noopener" data-attr-href="url">
+              <img data-attr-src="image" alt="" width="28" height="28" loading="lazy" />
+              <span data-text="label"></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </template>
         </div>
-
-        <hr class="my-5">
-
-        <div class="row">
-            <div class="col-12">
-                <h3 class="section-title">歷屆幹部名單</h3>
-            </div>
-        </div>
-
-        <div class="row" data-source="history">
-            <template data-repeat="terms"><div class="col-lg-6"><div class="simple-box">
-  <h4 data-text="title"></h4>
-  <div class="mb-2" data-if="advisor" data-context="advisor"><span class="role-title" data-text="role"></span><span data-name="namesBase64"></span></div>
-  <ul class="member-list" data-if="members"><template data-repeat="members"><li><span class="role-title" data-if="role" data-text="role"></span><span data-name="namesBase64"></span></li></template></ul>
-  <template data-repeat="paragraphs"><p data-attr-class="className" data-text="text"></p></template>
-</div></div></template>
-
-        </div>
-    </div>
-
-    <section class="download section-padding" data-scroll-index="7" id="7" style="margin-top: 40px;" data-source="site" data-scope="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="sectioner-header text-center white">
-                        <h3 data-text="title"></h3>
-                        <span class="line"></span>
-                        <p class="white" data-text="description"></p>
-                    </div>
-                </div>
-                <div class="col-md-12">
-                    <div class="section-content text-center">
-                        <ul>
-                            <template data-repeat="links"><li class="wow fadeInUp" data-attr-data-wow-delay="delay">
-                                <a target="_blank" data-attr-href="url">
-                                    <img style="width:50px; height:50px" data-attr-src="image" data-attr-alt="alt">
-                                    <span class="white" data-text="label"></span>
-                                </a>
-                            </li></template>
-
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"
-        integrity="sha384-smHYKdLADwkXOn1EmN1qk/HfnUcbVRZyYmZ4qpPea6sjB/pTJ0euyQp0Mk8ck+5T"
-        crossorigin="anonymous"></script>
-    <script src="js/scrollIt.min.js"></script>
-    <script src="js/wow.min.js"></script>
-    <script>
-        wow = new WOW();
-        wow.init();
-        $(document).ready(function (e) {
-            $('#video-icon').on('click', function (e) {
-                e.preventDefault();
-                $('.video-popup').css('display', 'flex');
-                $('.iframe-src').slideDown();
-            });
-            $('.video-popup').on('click', function (e) {
-                var $target = e.target.nodeName;
-                var video_src = $(this).find('iframe').attr('src');
-                if ($target != 'IFRAME') {
-                    $('.video-popup').fadeOut();
-                    $('.iframe-src').slideUp();
-                    $('.video-popup iframe').attr('src', " ");
-                    $('.video-popup iframe').attr('src', video_src);
-                }
-            });
-        });
-
-        $(window).on("load", function () {
-        $.scrollIt({
-                easing: 'swing',
-                scrollTime: 900,
-                activeClass: 'active',
-                onPageChange: null,
-                topOffset: -63
-            });
-        });
-    </script>
-</body>
-
+      </div>
+    </footer>
+  </body>
 </html>

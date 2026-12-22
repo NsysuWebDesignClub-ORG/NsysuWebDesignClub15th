@@ -144,7 +144,7 @@
       const name = attribute.name.slice('data-attr-'.length);
       let value = field(data, attribute.value);
       if (value != null && (name === 'src' || name === 'href')) {
-        // Local links keep their original anchor form for scrollIt.
+        // Keep the placeholder anchor for navigation links resolved after hydration.
         value = value === '#' ? '#' : assetUrl(value);
       }
       if (value != null) element.setAttribute(name, value);
@@ -164,17 +164,10 @@
 
   const renders = new WeakMap();
   function afterRender(element) {
-    // WOW initialized before JSON arrives; register new nodes and initialize
-    // programmatically inserted Bootstrap carousels.
-    if (typeof window.wow?.sync === 'function') window.wow.sync();
+    // Initialize Bootstrap carousels inserted after the data arrives.
     if (typeof window.bootstrap?.Carousel?.getOrCreateInstance === 'function') {
       element.querySelectorAll('.carousel[data-bs-ride="carousel"]').forEach(carousel => {
         bootstrap.Carousel.getOrCreateInstance(carousel);
-      });
-    }
-    if (typeof window.jQuery?.fn?.carousel === 'function') {
-      element.querySelectorAll('.carousel[data-ride="carousel"]').forEach(carousel => {
-        window.jQuery(carousel).carousel();
       });
     }
   }
@@ -232,11 +225,6 @@
     if (!target) return;
     roots.forEach(root => { root.style.display = root === target ? display : 'none'; });
     await hydrate(target);
-    if (target.style.display !== 'none') {
-      target.querySelectorAll('.wow').forEach(node => {
-        if (node.style.visibility === 'hidden') node.style.visibility = 'visible';
-      });
-    }
   }
 
   async function initialize() {
@@ -244,11 +232,16 @@
     await Promise.all(roots.map(root => hydrate(root)));
     // Position after content is rendered, because async sections change heights.
     const parameters = new URLSearchParams(location.search);
-    const targetIndex = parameters.get('class') ?? parameters.get('data-scroll-index') ??
-      (location.hash ? location.hash.slice(1) : null);
-    if (targetIndex !== null && /^\d+$/.test(targetIndex)) {
-      const target = document.querySelector('[data-scroll-index="' + targetIndex + '"]') || document.getElementById(targetIndex);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    const fragment = location.hash.slice(1);
+    const targetIndex = /^\d+$/.test(fragment) ? fragment :
+      (parameters.get('class') ?? parameters.get('data-scroll-index'));
+    let target = fragment ? document.getElementById(fragment) : null;
+    if (!target && targetIndex !== null && /^\d+$/.test(targetIndex)) {
+      target = document.querySelector('[data-scroll-index="' + targetIndex + '"]') || document.getElementById(targetIndex);
+    }
+    if (target) {
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      target.scrollIntoView({ behavior });
     }
   }
 

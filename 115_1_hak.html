@@ -1,434 +1,299 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-
-<head>
-    <meta name="robots" content="noindex, nofollow">
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
     <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f1" />
     <title>115-1 網研期末黑客松｜中山網路程式設計研究社</title>
-    <link rel="icon" type="image/x-icon" href="images/ui/logo.ico">
+    <link rel="icon" href="images/ui/logo.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script defer src="js/data-loader.js"></script>
+    <script defer src="js/include.js"></script>
+    <script defer src="js/navigation.js"></script>
+  </head>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css">
-    <link rel="stylesheet" href="css/animate.css">
-    <link rel="stylesheet" type="text/css" href="css/style.css" />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <style>
-        body {
-            background-color: #f8f9fa;
-        }
-
-        .white-container {
-            background-color: #fff;
-            padding: 30px;
-            margin: 30px 0;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            /* 調整陰影讓區塊更立體一點 */
-            box-sizing: border-box;
-            /* 已移除 border-left */
-        }
-
-        .white-container h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
-            color: #3498db;
-            font-weight: 600;
-        }
-
-        #navbar-container .navbar { top: 0; padding-top: 8px; }
-        #navbarSupportedContent {
-            justify-items: flex-end;
-            justify-content: flex-end;
-        }
-
-        /* --- 修正連結樣式 --- */
-        /* 只針對不是按鈕 (.btn) 的連結設定顏色，避免衝突 */
-        .white-container a:not(.btn) {
-            color: #3498db;
-            text-decoration: none;
-            transition: 0.3s;
-            font-weight: 500;
-        }
-
-        .white-container a:not(.btn):hover {
-            color: #2980b9;
-            text-decoration: underline;
-        }
-
-        /* --- 結束修正 --- */
-
-        .sectioner-header {
-            padding-top: 60px;
-            padding-bottom: 20px;
-        }
-
-        .sectioner-header h3 {
-            color: #3498db;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .line {
-            display: block;
-            width: 50px;
-            height: 3px;
-            background: #3498db;
-            margin: 0 auto;
-        }
-
-        .carousel-item { padding: 0; }
-        .carousel-control-prev-icon, .carousel-control-next-icon {
-            background-color: rgba(0, 0, 0, .55);
-            border-radius: 50%;
-        }
-        .task { margin-top: 1.75rem; }
-        .preview {
-            width: 100%;
-            text-align: center;
-            cursor: zoom-in;
-            border: 1px solid #dee2e6;
-            border-radius: 8px;
-            padding: .75rem;
-            background: #f8f9fa;
-            color: #212529;
-        }
-        .preview:hover, .preview:focus-visible { border-color: #3498db; }
-        .preview strong { display: block; margin-top: .75rem; }
-        .preview img, #taskModal img {
-            width: 100%;
-            height: clamp(180px, 23vw, 300px);
-            object-fit: contain;
-        }
-        #taskModal img { height: auto; max-height: 72vh; }
-        .scores {
-            height: 180px;
-            display: flex;
-            align-items: end;
-            gap: 1%;
-            font: bold 13px/2 monospace;
-        }
-        .scores span {
-            flex: 1;
-            text-align: center;
-            background: #226ba3;
-            color: white;
-            border-radius: 4px 4px 0 0;
-        }
-        .scores .below { background: #ac4c22; }
-        .board {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(3, 1fr);
-            gap: 3px;
-            background: #bacbd8;
-            width: 180px;
-            aspect-ratio: 1;
-            margin: auto;
-            font: bold 40px/1 sans-serif;
-        }
-        .board span { display: grid; place-items: center; background: white; color: #226ba3; }
-        .board .win { color: #ac4c22; background: #ffebd8; }
-        #taskModal .scores { height: 40vh; font-size: clamp(13px, 3vw, 22px); }
-        #taskModal .board { width: min(100%, 50vh); font-size: min(15vw, 10vh); }
-        .output {
-            background: #162c40;
-            color: #e6f5ff;
-            padding: 1rem;
-            margin: 1rem 0 0;
-            border-radius: 8px;
-        }
-        td:first-child { white-space: nowrap; }
-        @media (max-width: 991px) {
-            #navbar-container .navbar > .container {
-                flex-direction: row;
-                justify-content: space-between;
-            }
-            #navbar-container .navbar-brand { margin: 0; }
-            #navbar-container .navbar-toggler { padding: 4px 8px; }
-            #navbarSupportedContent {
-                max-height: calc(100dvh - 110px);
-                overflow-y: auto;
-            }
-        }
-        @media (max-width: 575px) {
-            .white-container { padding: 16px; margin: 12px 0; }
-            .navbar-brand { font-size: 1rem; }
-            .sectioner-header { padding-top: 32px; }
-        }
-
-        .options-list li {
-            padding: 8px 15px;
-            margin-bottom: 5px;
-            border-radius: 5px;
-            background-color: #fdfdfd;
-            border: 1px solid #eee;
-        }
-
-        .options-list li strong {
-            color: #3498db;
-            margin-right: 10px;
-        }
-
-        .award-img, #highlights img {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: contain;
-            background: #f8f9fa;
-            border-radius: 8px;
-        }
-        #highlights img { aspect-ratio: 3 / 2; max-height: 75vh; }
-
-        #highlights {
-            margin-bottom: 100px;
-        }
-    </style>
-</head>
-
-<body>
-
-    <div id="navbar-container"></div>
-    <script src="js/data-loader.js"></script>
-    <script src="js/include.js"></script>
-    <noscript><div class="alert alert-warning text-center">請啟用 JavaScript 以載入網站資料。</div></noscript>
-
-    <br><br><br>
-
-    <div class="container">
-
-        <section id="activity-description" data-source="hackathons/115-1/event">
-            <div class="sectioner-header text-center">
-                <h3 data-text="title"></h3>
-                <span class="line"></span>
-            </div>
-            <div class="white-container">
-                <p class="lead" data-text="description"></p>
-                <hr>
-
-                <h4><i class="fas fa-info-circle"></i> 活動內容</h4>
-                <p data-text="activity"></p>
-
-                <div class="row g-3 mt-4">
-                    <div class="col-md-5">
-                        <div class="p-3 bg-light rounded h-100">
-                            <h4><i class="far fa-calendar-alt"></i> 時間、地點</h4>
-                            <ul class="list-unstyled mt-3"><template data-repeat="details"><li><strong data-text="label"></strong><span data-text="value"></span></li></template></ul>
-                        </div>
-                    </div>
-                    <div class="col-md-7">
-                        <div class="p-3 bg-light rounded h-100">
-                            <h4><i class="fas fa-list-ol"></i> 活動流程</h4>
-                            <table class="table table-sm table-borderless mt-2">
-                                <tbody><template data-repeat="schedule"><tr><td style="width: 110px;" data-text="time"></td><td data-text="activity"></td></tr></template></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-                <div class="row pt-4"><template data-repeat="tracks"><div class="col-md-6"><h4 data-text="title"></h4><p class="text-secondary small" data-text="instructor"></p><p data-text="description"></p></div></template></div>
-                <div class="alert alert-secondary mt-3">
-                    <h5>比賽規則</h5>
-                    <ul class="mb-0"><template data-repeat="rules"><li data-text="text"></li></template></ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="question-description" data-source="hackathons/115-1/questions">
-            <div class="sectioner-header text-center">
-                <h3>題目舉例說明</h3>
-                <span class="line"></span>
-            </div>
-            <div class="white-container" data-context="tracks.0">
-                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
-                    <h4 data-text="quizTitle"></h4>
-                    <a class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener" data-attr-href="quizUrl">完整 Kahoot 題目</a>
-                </div>
-                <div class="card bg-light border-0 p-3">
-                    <p data-rich="question"></p>
-                    <ul class="options-list list-unstyled mb-0"><template data-repeat="options"><li data-rich="text"></li></template></ul>
-                </div>
-                <div class="accordion mt-3">
-                    <div class="accordion-item">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#answer0" aria-expanded="false" aria-controls="answer0">查看答案與解析</button>
-                        <div id="answer0" class="accordion-collapse collapse">
-                            <div class="accordion-body"><p data-rich="answer"></p><span data-rich="explanation"></span></div>
-                        </div>
-                    </div>
-                </div>
-                <hr class="my-4">
-                <h4 data-text="practiceTitle"></h4>
-                <p data-rich="practiceDescription"></p>
-                <section class="task" data-context="tasks.0">
-                    <h5 data-text="title"></h5>
-                    <p data-rich="description"></p>
-                    <div class="row g-3"><template data-repeat="previews"><div class="col-md-6"><button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal"><img loading="lazy" data-attr-src="image" data-attr-alt="alt"><strong data-text="caption"></strong></button></div></template></div>
-                </section>
-                <section class="task" data-context="tasks.1">
-                    <h5 data-text="title"></h5>
-                    <p data-rich="description"></p>
-                    <div class="row g-3"><template data-repeat="previews"><div class="col-md-6"><button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal"><img loading="lazy" data-attr-src="image" data-attr-alt="alt"><strong data-text="caption"></strong></button></div></template></div>
-                </section>
-                <section class="task" data-context="tasks.2">
-                    <h5 data-text="title"></h5>
-                    <p data-rich="description"></p>
-                    <div class="row g-3"><template data-repeat="previews"><div class="col-md-6"><button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal"><img loading="lazy" data-attr-src="image" data-attr-alt="alt"><strong data-text="caption"></strong></button></div></template></div>
-                </section>
-                <a class="btn btn-primary mt-3" target="_blank" rel="noopener" data-attr-href="practiceUrl">在 HackMD 查看 Web 完整實作題目</a>
-            </div>
-            <div class="white-container" data-context="tracks.1">
-                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
-                    <h4 data-text="quizTitle"></h4>
-                    <a class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener" data-attr-href="quizUrl">完整 Kahoot 題目</a>
-                </div>
-                <div class="card bg-light border-0 p-3">
-                    <p data-rich="question"></p>
-                    <ul class="options-list list-unstyled mb-0"><template data-repeat="options"><li data-rich="text"></li></template></ul>
-                </div>
-                <div class="accordion mt-3">
-                    <div class="accordion-item">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#answer1" aria-expanded="false" aria-controls="answer1">查看答案與解析</button>
-                        <div id="answer1" class="accordion-collapse collapse">
-                            <div class="accordion-body"><p data-rich="answer"></p><span data-rich="explanation"></span></div>
-                        </div>
-                    </div>
-                </div>
-                <hr class="my-4">
-                <h4 data-text="practiceTitle"></h4>
-                <p data-rich="practiceDescription"></p>
-                <div class="row g-4">
-                    <section class="col-lg-6 task" data-context="tasks.0">
-                        <h5 data-text="title"></h5>
-                        <p data-rich="description"></p>
-                        <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal" data-context="previews.0">
-                            <span class="scores" role="img" data-attr-aria-label="alt"><template data-repeat="cells"><span data-text="text" data-attr-style="style" data-attr-class="className"></span></template></span>
-                            <strong data-text="caption"></strong>
-                        </button>
-                        <pre class="output" data-text="output"></pre>
-                    </section>
-                    <section class="col-lg-6 task" data-context="tasks.1">
-                        <h5 data-text="title"></h5>
-                        <p data-rich="description"></p>
-                        <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal" data-context="previews.0">
-                            <span class="board" role="img" data-attr-aria-label="alt"><template data-repeat="cells"><span data-text="text" data-attr-style="style" data-attr-class="className"></span></template></span>
-                            <strong data-text="caption"></strong>
-                        </button>
-                        <pre class="output" data-text="output"></pre>
-                    </section>
-                </div>
-                <a class="btn btn-primary mt-3" target="_blank" rel="noopener" data-attr-href="practiceUrl">在 HackMD 查看 C++ 完整實作題目</a>
-            </div>
-        </section>
-
-        <section id="awards" data-source="hackathons/115-1/gallery">
-            <div class="sectioner-header text-center">
-                <h3>得獎照片</h3>
-                <span class="line"></span>
-            </div>
-
-            <div class="white-container">
-                <div class="row"><template data-repeat="awards"><div class="col-md-6 mb-5">
-  <h4 class="text-center mb-3" data-text="title"></h4>
-  <div data-if="carouselId" data-attr-id="carouselId" class="carousel slide" data-bs-ride="carousel">
-    <div class="carousel-indicators"><template data-repeat="photos"><button type="button" data-parent-target="carouselId" data-index-attr="data-bs-slide-to" data-first-class="active"></button></template></div>
-    <div class="carousel-inner"><template data-repeat="photos"><div class="carousel-item" data-first-class="active"><img data-attr-src="image" class="d-block w-100 award-img" data-attr-alt="alt"></div></template></div>
-    <button class="carousel-control-prev" type="button" aria-label="上一張" data-target-id="carouselId" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous</span></button>
-    <button class="carousel-control-next" type="button" aria-label="下一張" data-target-id="carouselId" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span></button>
-  </div>
-  <img data-unless="carouselId" data-context="photos.0" data-attr-src="image" class="d-block w-100 award-img" data-attr-alt="alt">
-  <p class="text-center mt-2" data-text="winners"></p>
-</div></template></div>
-            </div>
-        </section>
-
-        <section id="highlights" data-source="hackathons/115-1/gallery">
-            <div class="sectioner-header text-center">
-                <h3>花絮照片</h3>
-                <span class="line"></span>
-            </div>
-            <div id="highlightsCarousel" class="carousel slide white-container" data-bs-ride="carousel">
-                <div class="carousel-inner rounded"><template data-repeat="highlights"><div class="carousel-item" data-first-class="active"><img data-attr-src="image" class="d-block w-100" data-attr-alt="alt"></div></template></div>
-                <button class="carousel-control-prev" type="button" aria-label="上一張" data-bs-target="#highlightsCarousel"
-                    data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">上一頁</span>
-                </button>
-                <button class="carousel-control-next" type="button" aria-label="下一張" data-bs-target="#highlightsCarousel"
-                    data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">下一頁</span>
-                </button>
-            </div>
-        </section>
-
+  <body class="detail-page hackathon-page">
+    <div id="navbar-container" class="loading">
+      <div class="loading-spinner" role="status" aria-label="載入導覽列"></div>
     </div>
-    <section class="download section-padding" data-scroll-index="7" id="7" style="position: relative; z-index: 10;" data-source="site" data-scope="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="sectioner-header text-center white">
-                        <h3 data-text="title"></h3>
-                        <span class="line"></span>
-                        <p class="white" data-text="description"></p>
-                    </div>
-                </div>
-                <div class="col-md-12">
-                    <div class="section-content text-center">
-                        <ul class="list-unstyled d-flex justify-content-center"
-                            style="position: relative; z-index: 20;">
-                            <template data-repeat="links"><li class="mx-3" data-attr-data-wow-delay="delay">
-                                <a target="_blank" style="display: block; position: relative; z-index: 30;" data-attr-href="url">
-                                    <img style="width:50px; height:50px" data-attr-src="image" data-attr-alt="alt">
-                                    <span class="white d-block" data-text="label"></span>
-                                </a>
-                            </li></template>
+    <noscript><p class="home-notice">請啟用 JavaScript 以載入網站資料。</p></noscript>
 
-                        </ul>
-                    </div>
-                </div>
-            </div>
+    <main>
+      <header class="page-intro">
+        <div class="home-shell event-hero">
+          <div class="event-hero-copy" data-source="hackathons/115-1/event">
+            <p class="hero-edition">國立中山大學網路程式設計研究社</p>
+            <h1 data-text="title"></h1>
+            <p class="section-intro" data-text="description"></p>
+            <a class="home-text-link" href="index.html?data-scroll-index=4#4"><span aria-hidden="true">←</span> 返回專案成果</a>
+          </div>
+          <figure class="event-hero-photo" data-source="hackathons/115-1/gallery" data-scope="highlights.0">
+            <img data-attr-src="image" data-attr-alt="alt" width="4032" height="3024" fetchpriority="high" />
+            <figcaption data-text="alt"></figcaption>
+          </figure>
         </div>
-    </section>
+        <nav class="home-shell event-jump" aria-label="黑客松活動導覽">
+          <a href="#activity-description">活動內容 <span aria-hidden="true">↓</span></a>
+          <a href="#question-description">題目舉例 <span aria-hidden="true">↓</span></a>
+          <a href="#awards">得獎照片 <span aria-hidden="true">↓</span></a>
+          <a href="#highlights">花絮照片 <span aria-hidden="true">↓</span></a>
+        </nav>
+      </header>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"></script>
+      <section class="home-section event-section" id="activity-description" data-source="hackathons/115-1/event" aria-labelledby="activity-title">
+        <div class="home-shell">
+          <header class="section-header">
+            <div>
+              <h2 id="activity-title">活動內容</h2>
+              <p class="section-intro" data-text="activity"></p>
+            </div>
+          </header>
+          <div class="event-overview">
+            <div class="event-details">
+              <h3>時間、地點</h3>
+              <dl>
+                <template data-repeat="details">
+                  <div><dt data-text="label"></dt><dd data-text="value"></dd></div>
+                </template>
+              </dl>
+            </div>
+            <div class="event-schedule">
+              <h3>活動流程</h3>
+              <ol>
+                <template data-repeat="schedule">
+                  <li><span class="event-time" data-text="time"></span><span data-text="activity"></span></li>
+                </template>
+              </ol>
+            </div>
+          </div>
+
+          <div class="event-tracks">
+            <template data-repeat="tracks">
+              <article class="event-track">
+                <div><h3 data-text="title"></h3><p class="event-instructor" data-text="instructor"></p></div>
+                <p data-text="description"></p>
+              </article>
+            </template>
+          </div>
+          <aside class="event-rules">
+            <h3>比賽規則</h3>
+            <ul><template data-repeat="rules"><li data-text="text"></li></template></ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="home-section questions-section" id="question-description" data-source="hackathons/115-1/questions" aria-labelledby="questions-title">
+        <div class="home-shell">
+          <header class="section-header"><h2 id="questions-title">題目舉例說明</h2></header>
+
+          <article class="question-track" data-context="tracks.0">
+            <header class="quiz-header">
+              <h3 data-text="quizTitle"></h3>
+              <a class="home-text-link" target="_blank" rel="noopener" data-attr-href="quizUrl">完整 Kahoot 題目 <span aria-hidden="true">↗</span></a>
+            </header>
+            <div class="quiz-question">
+              <p data-rich="question"></p>
+              <ul class="options-list">
+                <template data-repeat="options"><li data-rich="text"></li></template>
+              </ul>
+            </div>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#answer0" aria-expanded="false" aria-controls="answer0">查看答案與解析</button>
+                <div id="answer0" class="accordion-collapse collapse">
+                  <div class="accordion-body"><p data-rich="answer"></p><p data-rich="explanation"></p></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="practice-intro">
+              <h3 data-text="practiceTitle"></h3>
+              <p data-rich="practiceDescription"></p>
+            </div>
+            <section class="task" data-context="tasks.0">
+              <h4 data-text="title"></h4>
+              <p data-rich="description"></p>
+              <div class="task-previews">
+                <template data-repeat="previews">
+                  <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal">
+                    <img loading="lazy" data-attr-src="image" data-attr-alt="alt" />
+                    <strong data-text="caption"></strong>
+                  </button>
+                </template>
+              </div>
+            </section>
+            <section class="task" data-context="tasks.1">
+              <h4 data-text="title"></h4>
+              <p data-rich="description"></p>
+              <div class="task-previews">
+                <template data-repeat="previews">
+                  <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal">
+                    <img loading="lazy" data-attr-src="image" data-attr-alt="alt" />
+                    <strong data-text="caption"></strong>
+                  </button>
+                </template>
+              </div>
+            </section>
+            <section class="task" data-context="tasks.2">
+              <h4 data-text="title"></h4>
+              <p data-rich="description"></p>
+              <div class="task-previews">
+                <template data-repeat="previews">
+                  <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal">
+                    <img loading="lazy" data-attr-src="image" data-attr-alt="alt" />
+                    <strong data-text="caption"></strong>
+                  </button>
+                </template>
+              </div>
+            </section>
+            <a class="home-button practice-link" target="_blank" rel="noopener" data-attr-href="practiceUrl">在 HackMD 查看 Web 完整實作題目 <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="question-track" data-context="tracks.1">
+            <header class="quiz-header">
+              <h3 data-text="quizTitle"></h3>
+              <a class="home-text-link" target="_blank" rel="noopener" data-attr-href="quizUrl">完整 Kahoot 題目 <span aria-hidden="true">↗</span></a>
+            </header>
+            <div class="quiz-question">
+              <p data-rich="question"></p>
+              <ul class="options-list">
+                <template data-repeat="options"><li data-rich="text"></li></template>
+              </ul>
+            </div>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#answer1" aria-expanded="false" aria-controls="answer1">查看答案與解析</button>
+                <div id="answer1" class="accordion-collapse collapse">
+                  <div class="accordion-body"><p data-rich="answer"></p><p data-rich="explanation"></p></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="practice-intro">
+              <h3 data-text="practiceTitle"></h3>
+              <p data-rich="practiceDescription"></p>
+            </div>
+            <section class="task practice-task" data-context="tasks.0">
+              <div><h4 data-text="title"></h4><p data-rich="description"></p></div>
+              <div class="practice-visual">
+                <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal" data-context="previews.0">
+                  <span class="scores" role="img" data-attr-aria-label="alt">
+                    <template data-repeat="cells"><span data-text="text" data-attr-style="style" data-attr-class="className"></span></template>
+                  </span>
+                  <strong data-text="caption"></strong>
+                </button>
+                <pre class="output" data-text="output"></pre>
+              </div>
+            </section>
+            <section class="task practice-task" data-context="tasks.1">
+              <div><h4 data-text="title"></h4><p data-rich="description"></p></div>
+              <div class="practice-visual">
+                <button type="button" class="preview" data-bs-toggle="modal" data-bs-target="#taskModal" data-context="previews.0">
+                  <span class="board" role="img" data-attr-aria-label="alt">
+                    <template data-repeat="cells"><span data-text="text" data-attr-style="style" data-attr-class="className"></span></template>
+                  </span>
+                  <strong data-text="caption"></strong>
+                </button>
+                <pre class="output" data-text="output"></pre>
+              </div>
+            </section>
+            <a class="home-button practice-link" target="_blank" rel="noopener" data-attr-href="practiceUrl">在 HackMD 查看 C++ 完整實作題目 <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-section awards-section" id="awards" data-source="hackathons/115-1/gallery" aria-labelledby="awards-title">
+        <div class="home-shell">
+          <header class="section-header"><h2 id="awards-title">得獎照片</h2></header>
+          <div class="award-list">
+            <template data-repeat="awards">
+              <article class="award-row">
+                <div class="award-copy">
+                  <h3 data-text="title"></h3>
+                  <p data-text="winners"></p>
+                </div>
+                <div class="award-media">
+                  <div data-if="carouselId" data-attr-id="carouselId" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                      <template data-repeat="photos">
+                        <button type="button" data-parent-target="carouselId" data-index-attr="data-bs-slide-to" data-first-class="active" data-attr-aria-label="alt"></button>
+                      </template>
+                    </div>
+                    <div class="carousel-inner">
+                      <template data-repeat="photos">
+                        <div class="carousel-item" data-first-class="active"><img data-attr-src="image" class="award-img" data-attr-alt="alt" /></div>
+                      </template>
+                    </div>
+                    <button class="carousel-control-prev" type="button" aria-label="上一張" data-target-id="carouselId" data-bs-slide="prev"><span aria-hidden="true">←</span></button>
+                    <button class="carousel-control-next" type="button" aria-label="下一張" data-target-id="carouselId" data-bs-slide="next"><span aria-hidden="true">→</span></button>
+                  </div>
+                  <img data-unless="carouselId" data-context="photos.0" data-attr-src="image" class="award-img" data-attr-alt="alt" loading="lazy" />
+                </div>
+              </article>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section highlights-section" id="highlights" data-source="hackathons/115-1/gallery" aria-labelledby="highlights-title">
+        <div class="home-shell">
+          <header class="section-header"><h2 id="highlights-title">花絮照片</h2></header>
+          <div id="highlightsCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <template data-repeat="highlights">
+                <div class="carousel-item" data-first-class="active"><img data-attr-src="image" data-attr-alt="alt" /></div>
+              </template>
+            </div>
+            <button class="carousel-control-prev" type="button" aria-label="上一張" data-bs-target="#highlightsCarousel" data-bs-slide="prev"><span aria-hidden="true">←</span></button>
+            <button class="carousel-control-next" type="button" aria-label="下一張" data-bs-target="#highlightsCarousel" data-bs-slide="next"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-contact" data-scroll-index="7" id="7" data-source="site" data-scope="contact">
+      <div class="home-shell contact-layout">
+        <div>
+          <h2 data-text="title"></h2>
+          <p data-text="description"></p>
+        </div>
+        <div class="contact-links">
+          <template data-repeat="links">
+            <a target="_blank" rel="noopener" data-attr-href="url">
+              <img data-attr-src="image" alt="" width="28" height="28" loading="lazy" />
+              <span data-text="label"></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </template>
+        </div>
+      </div>
+    </footer>
+
     <div class="modal fade" id="taskModal" tabindex="-1" aria-labelledby="taskTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 id="taskTitle" class="modal-title"></h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
-                </div>
-                <div class="modal-body fs-5"></div>
-            </div>
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 id="taskTitle" class="modal-title"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+          </div>
+          <div class="modal-body"></div>
         </div>
+      </div>
     </div>
     <script>
-        document.getElementById('taskModal').addEventListener('show.bs.modal', event => {
-            const preview = event.relatedTarget;
-            event.target.querySelector('.modal-title').textContent = preview.querySelector('strong').textContent;
-            const visual = preview.querySelector('img, [role="img"]').cloneNode(true);
-            visual.removeAttribute('loading');
-            event.target.querySelector('.modal-body').replaceChildren(visual);
-        });
-
-        // 共用導覽列的手機按鈕使用 Bootstrap 4 屬性，本頁使用 Bootstrap 5。
-        document.getElementById('navbar-container').addEventListener('click', event => {
-            const toggle = event.target.closest('.navbar-toggler[data-toggle="collapse"]');
-            if (toggle) {
-                const menu = document.getElementById('navbarSupportedContent');
-                toggle.setAttribute('aria-expanded', String(!menu.classList.contains('show')));
-                bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).toggle();
-            }
-        });
+      document.getElementById("taskModal").addEventListener("show.bs.modal", event => {
+        const preview = event.relatedTarget;
+        event.target.querySelector(".modal-title").textContent = preview.querySelector("strong").textContent;
+        const visual = preview.querySelector('img, [role="img"]').cloneNode(true);
+        visual.removeAttribute("loading");
+        event.target.querySelector(".modal-body").replaceChildren(visual);
+      });
     </script>
-</body>
+  </body>
 </html>
