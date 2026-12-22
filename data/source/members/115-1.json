@@ -1,0 +1,228 @@
+{
+  "semester": "115-1",
+  "members": [
+    {
+      "number": "1",
+      "nameBase64": "5p2O54+u6Jaw",
+      "department": "資管119",
+      "courses": [
+        "Web全端開發入門"
+      ]
+    },
+    {
+      "number": "2",
+      "nameBase64": "6JiH5a625aaN",
+      "department": "資管119",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "3",
+      "nameBase64": "546L6Iqu5rSL",
+      "department": "資管119",
+      "courses": [
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "4",
+      "nameBase64": "5b2t56eR5o23",
+      "department": "資管118",
+      "courses": [
+        "Web全端開發入門"
+      ]
+    },
+    {
+      "number": "5",
+      "nameBase64": "5p2O6JiH5a65",
+      "department": "資管118",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "6",
+      "nameBase64": "6Zmz6ZeI6ZyG",
+      "department": "資管116",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "7",
+      "nameBase64": "6aau5a6c5Y2J",
+      "department": "資管119",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "8",
+      "nameBase64": "5rGq5L+K5bu3",
+      "department": "資管118",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "9",
+      "nameBase64": "5p6X5oCd6Iq4",
+      "department": "資管118",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "10",
+      "nameBase64": "5ZCz5a6l6JCx",
+      "department": "資管119",
+      "courses": [
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "11",
+      "nameBase64": "6buD5aSp5oWn",
+      "department": "資管119",
+      "courses": [
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "12",
+      "nameBase64": "55WZ6YOB6ZuF",
+      "department": "資管119",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "13",
+      "nameBase64": "6auY5a6a6amk",
+      "department": "資管118",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "14",
+      "nameBase64": "5rSq5pmo6ZuF",
+      "department": "資管119",
+      "courses": [
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "15",
+      "nameBase64": "5p2O56WQ5Lie",
+      "department": "海工116",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "16",
+      "nameBase64": "5ZGo6Iq456a+",
+      "department": "資管119",
+      "courses": [
+        "Web全端開發入門"
+      ]
+    },
+    {
+      "number": "17",
+      "nameBase64": "5q2Q5a645Z2H",
+      "department": "資管119",
+      "courses": [
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "18",
+      "nameBase64": "5p+v57Wc55Sv",
+      "department": "資管118",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "19",
+      "nameBase64": "57Ch5pix5a6J",
+      "department": "資管116",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "20",
+      "nameBase64": "5ri45Za75pyf",
+      "department": "資管119",
+      "courses": [
+        "Web全端開發入門"
+      ]
+    },
+    {
+      "number": "21",
+      "nameBase64": "5YKF5b+X5a6P",
+      "department": "資管116",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "22",
+      "nameBase64": "6buD5p+P55GL",
+      "department": "資管116",
+      "courses": [
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "23",
+      "nameBase64": "5Y+k6JWZ5qOL",
+      "department": "資管119",
+      "courses": [
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "24",
+      "nameBase64": "546L55qT5rid",
+      "department": "資管116",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "25",
+      "nameBase64": "55m95oiQ5ZCb",
+      "department": "資管118",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    },
+    {
+      "number": "26",
+      "nameBase64": "5p2O5ZOB56mO",
+      "department": "資管119",
+      "courses": [
+        "Web全端開發入門",
+        "從零開始寫C++"
+      ]
+    }
+  ]
+}

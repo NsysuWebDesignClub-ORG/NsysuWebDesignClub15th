@@ -1,0 +1,60 @@
+{
+  "projects": [
+    {
+      "title": "115-1學年度 網研期末黑客松",
+      "description": "活動年度：115學年度上學期<br />活動內容：<br /> 12/15 ，Web 全端開發與 C++ 兩班社員齊聚CM1019，先用 Kahoot 暖身，再挑戰40 分鐘的程式實作，一起為這學期的社課畫下句點。",
+      "image": "images/15th/上學期黑客松/大合照.webp",
+      "alt": "115-1 網研期末黑客松大合照",
+      "url": "115_1_hak.html",
+      "ariaLabel": "前往 115-1 網研期末黑客松"
+    },
+    {
+      "title": "114-2學年度 網研期末黑客松",
+      "description": "活動年度：114學年度下學期<br />活動內容：<br />本學期期末黑客松順利舉行！活動結合了「深度學習」與「React」的實作成果發表，讓社員們在輕鬆交流的氛圍中驗收所學並共同享用美食。",
+      "image": "images/14th/黑客松下/114-2黑克松大合照.webp",
+      "alt": "Image 2",
+      "url": "https://nsysuwebdesignclub-org.github.io/NsysuWebDesignClub14th/114_2_hak.html"
+    },
+    {
+      "title": "114-1學年度 網研期末黑客松",
+      "description": "活動年度：114學年度上學期<br />活動內容：<br />學期將於 12/16 (二) 晚間在 CM1019 舉辦期末黑客松，活動包含 C 語言與 Web 的 Kahoot 趣味競賽及實作驗收。<br />邀請講師與社員們一同享用美食、切磋技術，在輕鬆的氛圍中角逐獎金！",
+      "image": "images/14th/黑客松上/photo2.webp",
+      "alt": "Image 2",
+      "url": "https://nsysuwebdesignclub-org.github.io/NsysuWebDesignClub14th/114_1_hak.html"
+    },
+    {
+      "title": "113-2學年度 網研期末黑客松",
+      "description": "活動年度：113學年度下學期<br />活動內容：<br />兩節課社員與講師一同在12/16舉行期末黑客松，進行小比賽驗收教學成果，一同吃吃喝喝拿獎金!",
+      "image": "images/13th/黑客松下/LINE_ALBUM_黑客松下_250606_38.jpg",
+      "alt": "Image 2",
+      "url": "https://nsysuwebdesignclub-org.github.io/NsysuWebDesignClub13th/113_2_hak.html"
+    },
+    {
+      "title": "113-1學年度 網研期末黑客松",
+      "description": "活動年度：113學年度上學期<br />活動內容：<br />12/16我們舉辦了網研社的期末黑客松，讓參加C++、web的社員可以一起成果發表、同樂!",
+      "image": "images/13th/黑客松上/1.jpg",
+      "alt": "Image 2",
+      "url": "https://nsysuwebdesignclub-org.github.io/NsysuWebDesignClub13th/113_1_hak.html"
+    },
+    {
+      "title": "112學年度 網研期末黑客松",
+      "description": "活動年度：112學年度<br />活動內容：<br />在「Web 程式設計」最後一堂課程中，我們舉辦黑客松網頁程式設計競賽，讓同學在限時兩小時的時間內，以分組的方式實際從零開始製作一個網站！並在最後進行成果發表。<br />第一名成果：網頁建置",
+      "image": "images/12th/11201黑客松.webp",
+      "alt": "Image 2",
+      "url": "https://nsysuwebdesignclub-org.github.io/NsysuWebDesignClub12th/112_1_hak.html"
+    },
+    {
+      "title": "111學年度 網研期末黑客松",
+      "description": "活動年度：111學年度<br />活動內容：<br />在「Web 程式設計」最後一堂課程中，我們舉辦黑客松網頁程式設計競賽，讓同學在限時兩小時的時間內，以分組的方式實際從零開始製作一個網站！並在最後進行成果發表。<br />第一名成果：Web Crawler",
+      "image": "images/11th/111_1.webp",
+      "alt": "Image 1"
+    },
+    {
+      "title": "110學年度 網研期末黑客松",
+      "description": "活動年度：110學年度<br />活動內容：<br />在「Web 程式設計」最後一堂課程中，我們舉辦黑客松網頁程式設計競賽，讓同學在限時兩小時的時間內，以分組的方式實際從零開始製作一個網站！並在最後進行成果發表。<br />第一名成果：網頁建置",
+      "image": "images/10th/110_1.jpg",
+      "alt": "Image 2",
+      "url": "https://sites.google.com/view/1101wpdc/%E5%AD%B8%E5%93%A1%E6%88%90%E6%9E%9C?authuser=0"
+    }
+  ]
+}

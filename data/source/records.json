@@ -1,0 +1,16 @@
+{
+  "published": false,
+  "title": "社課紀錄",
+  "subtitle": "115-2 學期社課簡報",
+  "description": "此處為社課當天的精選簡報，可以點擊最上面的\"開放教材\"查看完整教材",
+  "records": [
+    {
+      "title": "React.js 第一堂課 簡報",
+      "url": "https://drive.google.com/file/d/1kvWQMZx3ys3KXBhN3l4cLJOdBQ26Lt8U/preview"
+    },
+    {
+      "title": "猴子也能學會的深度學習 第一堂課 簡報",
+      "url": "https://drive.google.com/file/d/1Hie-UsgjeVFttykbFrQAVWC8w5Sb1-L-/preview"
+    }
+  ]
+}

@@ -1,7 +1,4 @@
-<!-- 
-  中山網研第 15 屆社課資訊
-  此資料夾用於存放各學期社課詳細內容（如 115-1 課程資訊）
--->
+
 ﻿
 <!DOCTYPE html>
 <html>
@@ -14,61 +11,34 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB" crossorigin="anonymous">
     <link rel="stylesheet" type="text/css" href="../css/style.css"/>
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css" integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous">
-    <!-- Font Google -->
+
     <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../images/ui/logo.jpg" type="image/jpeg">
     <link rel="shortcut icon" href="../images/ui/logo.jpg" type="image/jpeg">
     <link rel="icon" type="image/x-icon" href="../images/ui/logo.ico">
-    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.css"> -->
+
     <link rel="stylesheet" href="../css/animate.css">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB" crossorigin="anonymous">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="stylesheet" type="text/css" href="../css/style.css" />
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css" integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous">
-    <!-- Font Google -->
-    <!-- <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet"> -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="icon" href="../images/ui/logo.jpg" type="image/jpeg">
     <link rel="shortcut icon" href="../images/ui/logo.jpg" type="image/jpeg">
 </head>
-<script>
-    window.addEventListener('DOMContentLoaded', (event) => {
-        // 解析 URL 中的参数
-        const params = new URLSearchParams(window.location.search);
-        const classIndex = params.get('class');
-
-        // 如果存在 class 参数并且是数字
-        if (classIndex !== null && !isNaN(classIndex)) {
-            // 获取要滚动到的元素
-            const targetElement = document.querySelector(`[data-scroll-index='${classIndex}']`);
-
-            // 如果找到目标元素，则执行滚动
-            if (targetElement) {
-                targetElement.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
-        // 解碼 .enc 人名
-        document.querySelectorAll(".enc").forEach((el) => {
-            try {
-                const bin = atob(el.dataset.n);
-                const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-                el.textContent = new TextDecoder("utf-8").decode(bytes);
-            } catch (e) {}
-        });
-    });
-</script>
 <body>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-    <!---------------------------- Navbar所需要的code --------------------------------------->
+
     <div id="navbar-container" class="loading">
         <div class="loading-spinner"></div>
     </div>
+    <script src="../js/data-loader.js"></script>
     <script src="../js/include.js"></script>
-    <!-------------------------------- End Navbar ------------------------------------------>
+    <noscript><div class="alert alert-warning text-center">請啟用 JavaScript 以載入網站資料。</div></noscript>
 
 <br><br><br>
 <div class="container">
@@ -84,17 +54,17 @@
 
 <br><br><br>
 
-<section class="class" data-scroll-index='1'>
+<section class="class" data-scroll-index="1" data-source="courses/115-1" data-scope="courses.0">
     <div class="table_container">
         <div class="course-image">
-            <img src="../images/15th/CTeacher.webp" alt="圖片遺失">
+            <img alt="圖片遺失" data-attr-src="teacherPhoto">
         </div>
         <div class="course-info">
-            <h4>從零開始寫C++</h4>
-            <p><span class="enc" data-n="5b6Q5oGp5r6k"></span> 講師</p>
+            <h4 data-text="title"></h4>
+            <p><span data-text="teacherPrefix"></span><span class="enc" data-name="teacherNameBase64"></span><span data-text="teacherSuffix"></span></p>
             <h5>課程簡介</h5>
-            <p>對程式設計感到陌生也沒關係！這不只是一門 C++ 語法教學課，而是從 C++ 出發認識程式設計的基礎課程。<br>課程將從第一個程式開始，循序學習核心語法與概念，不只教「怎麼寫」，也會帶你理解程式如何運作、背後的邏輯，以及「為什麼要這樣寫」。無需基礎，輕鬆學習，一步步建立程式設計思維。</p>
-            <!-- <a href="https://drive.google.com/drive/folders/1lkxBiOZHzZSRATcgzIMytTCLyqn-fWqL?usp=sharing">課程教材連結</a> -->
+            <p data-rich="description"></p>
+
         </div>
         <table>
             <tr>
@@ -102,113 +72,25 @@
                 <th>日期</th>
                 <th>大綱</th>
             </tr>
-            <tr>
-                <td>1</td>
-                <td>2026/09/08</td>
-                <td><b>準備週</b></td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>2026/09/15</td>
-                <td><b>準備週</b></td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>2026/09/22</td>
-                <td><b>期初大會</b></td>
-            </tr>
-            <tr>
-                <td>4</td>
-                <td>2026/09/29</td>
-                <td>c++介紹和第一個c++程式</td>
-            </tr>
-            <tr>
-                <td>5</td>
-                <td>2026/10/06</td>
-                <td>資料型態和運算</td>
-            </tr>
-            <tr>
-                <td>6</td>
-                <td>2026/10/13</td>
-                <td>if / else</td>
-            </tr>
-            <tr>
-                <td>7</td>
-                <td>2026/10/20</td>
-                <td>loop</td>
-            </tr>
-            <tr>
-                <td>8</td>
-                <td>2026/10/27</td>
-                <td><b>期中週</b></td>
-            </tr>
-            <tr>
-                <td>9</td>
-                <td>2026/11/03</td>
-                <td>array</td>
-            </tr>
-            <tr>
-                <td>10</td>
-                <td>2026/11/10</td>
-                <td>string</td>
-            </tr>
-            <tr>
-                <td>11</td>
-                <td>2026/11/17</td>
-                <td>function</td>
-            </tr>
-            <tr>
-                <td>12</td>
-                <td>2026/11/24</td>
-                <td>pointer</td>
-            </tr>
-            <tr>
-                <td>13</td>
-                <td>2026/12/01</td>
-                <td>struct / class</td>
-            </tr>
-            <tr>
-                <td>14</td>
-                <td>2026/12/08</td>
-                <td>複習 / 彈性調整</td>
-            </tr>
-            <tr>
-                <td>15</td>
-                <td>2026/12/15</td>
-                <td><b>黑客松</b></td>
-            </tr>
-            <tr>
-                <td>16</td>
-                <td>2026/12/22</td>
-                <td><b>期末週</b></td>
-            </tr>
+            <template data-repeat="weeks"><tr><td data-text="week"></td><td data-text="date"></td><td data-rich="topic"></td></tr></template>
+
         </table>
 
-
-
-
-
-
-        <!-- <div>
-            <img src="../images/13th/pyd1.jpg" style="    width: 48%;">
-            <img src="../images/13th/pyw2.jpg" style="    width: 48%;">
-        </div> -->
     </div>
 </section>
 
-
 <br><br><hr><br><br>
-<section class="class" data-scroll-index='2'>
+<section class="class" data-scroll-index="2" data-source="courses/115-1" data-scope="courses.1">
     <div class="table_container">
         <div class="course-image">
-            <img src="../images/15th/webTeacher.webp" alt="圖片遺失">
+            <img alt="圖片遺失" data-attr-src="teacherPhoto">
         </div>
         <div class="course-info">
-            <h4>Web全端開發入門</h4>
-            <p><span class="enc" data-n="6YOt5a6257a6"></span> 講師</p>
+            <h4 data-text="title"></h4>
+            <p><span data-text="teacherPrefix"></span><span class="enc" data-name="teacherNameBase64"></span><span data-text="teacherSuffix"></span></p>
             <h5>課程簡介</h5>
-            <p>本課程主要目的是讓沒有網頁設計基礎的同學了解網頁的基本架構與運作方式，並循序漸進學習 HTML、CSS、JavaScript、Flask 與 SQL 等網頁開發技術，建立網頁設計與開發的基礎概念及實作能力。</p>
-            <!-- <a href="https://drive.google.com/drive/folders/1iQlBOhjqwusp9HClQuxGmG3ZAQ73ShdS?usp=sharing">課程教材連結</a> -->
+            <p data-rich="description"></p>
+
         </div>
         <table>
             <tr>
@@ -216,118 +98,32 @@
                 <th>日期</th>
                 <th>大綱</th>
             </tr>
-            <tr>
-                <td>1</td>
-                <td>2026/09/07</td>
-                <td><b>準備週</b></td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>2026/09/14</td>
-                <td><b>準備週</b></td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>2026/09/21</td>
-                <td><b>期初大會</b></td>
-            </tr>
-            <tr>
-                <td>4</td>
-                <td>2026/09/28</td>
-                <td><b>放假</b></td>
-            </tr>
-            <tr>
-                <td>5</td>
-                <td>2026/10/05</td>
-                <td>網頁架構介紹、HTML</td>
-            </tr>
-            <tr>
-                <td>6</td>
-                <td>2026/10/12</td>
-                <td>HTML、CSS入門</td>
-            </tr>
-            <tr>
-                <td>7</td>
-                <td>2026/10/19</td>
-                <td>CSS網頁排版與設計</td>
-            </tr>
-            <tr>
-                <td>8</td>
-                <td>2026/10/26</td>
-                <td><b>期中週</b></td>
-            </tr>
-            <tr>
-                <td>9</td>
-                <td>2026/11/02</td>
-                <td>進階CSS、JavaScript入門</td>
-            </tr>
-            <tr>
-                <td>10</td>
-                <td>2026/11/09</td>
-                <td>JavaScript與網頁互動</td>
-            </tr>
-            <tr>
-                <td>11</td>
-                <td>2026/11/16</td>
-                <td>JavaScript與網頁互動</td>
-            </tr>
-            <tr>
-                <td>12</td>
-                <td>2026/11/23</td>
-                <td>表單與資料接收</td>
-            </tr>
-            <tr>
-                <td>13</td>
-                <td>2026/11/30</td>
-                <td>Flask 後端入門</td>
-            </tr>
-            <tr>
-                <td>14</td>
-                <td>2026/12/07</td>
-                <td>Flask 、資料庫介紹</td>
-            </tr>
-            <tr>
-                <td>15</td>
-                <td>2026/12/14</td>
-                <td>Flask、SQL</td>
-            </tr>
-            <tr>
-                <td>16</td>
-                <td>2026/12/21</td>
-                <td><b>期末週</b></td>
-            </tr>
+            <template data-repeat="weeks"><tr><td data-text="week"></td><td data-text="date"></td><td data-rich="topic"></td></tr></template>
+
         </table>
 
-
-    </div>  
+    </div>
 </section>
 </div>
-<section class="download section-padding" data-scroll-index='7' id="7">
+<section class="download section-padding" data-scroll-index="7" id="7" data-source="site" data-scope="contact">
         <div class="container">
             <div class="row">
                 <div class="col-md-12">
                     <div class="sectioner-header text-center white">
-                        <h3>歡迎加入網研社!</h3>
+                        <h3 data-text="title"></h3>
                         <span class="line"></span>
-                        <p class="white">馬上搜尋網研社FB粉專及社團，獲得第一手資訊</p>
+                        <p class="white" data-text="description"></p>
                     </div>
                 </div>
                 <div class="col-md-12">
                     <div class="section-content text-center">
                         <ul>
-                            <li class="wow fadeInUp" data-wow-delay="0.4s">
-                                <a href="https://www.facebook.com/NsysuWpdca" target="_blank">
-                                    <img src="../images/ui/fb_icon.png" style="width:50px; height:50px" />
-                                    <span class="white">粉絲專頁</span>
+                            <template data-repeat="links"><li class="wow fadeInUp" data-attr-data-wow-delay="delay">
+                                <a target="_blank" data-attr-href="url">
+                                    <img style="width:50px; height:50px" data-attr-src="image">
+                                    <span class="white" data-text="label"></span>
                                 </a>
-                            </li>
-
-                            <li class="wow fadeInUp" data-wow-delay="0.7s">
-                                <a href="https://www.facebook.com/groups/NsysuMisClub" target="_blank">
-                                    <img src="../images/ui/fb_icon.png" style="width:50px; height:50px" />
-                                    <span class="white">FB社團</span>
-                                </a>
-                            </li>
+                            </li></template>
 
                         </ul>
                     </div>
@@ -337,12 +133,12 @@
     </section>
 </body>
 </html>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script> 
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js" integrity="sha384-smHYKdLADwkXOn1EmN1qk/HfnUcbVRZyYmZ4qpPea6sjB/pTJ0euyQp0Mk8ck+5T" crossorigin="anonymous"></script> 
-<script src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script> 
-<!-- scrollIt js --> 
-<script src="../js/scrollIt.min.js"></script> 
-<script src="../js/wow.min.js"></script> 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js" integrity="sha384-smHYKdLADwkXOn1EmN1qk/HfnUcbVRZyYmZ4qpPea6sjB/pTJ0euyQp0Mk8ck+5T" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script>
+
+<script src="../js/scrollIt.min.js"></script>
+<script src="../js/wow.min.js"></script>
 <script>
 	wow = new WOW();
 	wow.init();
@@ -368,36 +164,9 @@ $(document).ready(function(e) {
 	pager: false
 	});
 });
-    
-$(window).on("scroll",function () {
-
-	var bodyScroll = $(window).scrollTop(),
-	navbar = $(".navbar");
-	
-	if(bodyScroll > 50){
-	$('.navbar-logo img').attr('src','../images/ui/logo.jpg');
-	navbar.addClass("nav-scroll");
-
-}else{
-	$('.navbar-logo img').attr('src','../images/ui/logo.jpg');
-	navbar.removeClass("nav-scroll");
-}
-
-});
 $(window).on("load",function (){
-	var bodyScroll = $(window).scrollTop(),
-	navbar = $(".navbar");
-	
-	if(bodyScroll > 50){
-	$('.navbar-logo img').attr('src','../images/ui/logo.jpg');
-	navbar.addClass("nav-scroll");
-	}else{
-	$('.navbar-logo img').attr('src','../images/ui/logo.jpg');
-	navbar.removeClass("nav-scroll");
-	}
+        $.scrollIt({
 
-	$.scrollIt({
-	
 	easing: 'swing',      // the easing function for animation
 	scrollTime: 900,       // how long (in ms) the animation takes
 	activeClass: 'active', // class given to the active nav element

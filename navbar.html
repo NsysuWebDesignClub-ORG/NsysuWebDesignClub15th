@@ -1,69 +1,22 @@
-<!-- navbar.html -->
-<nav class="navbar navbar-expand-lg">
+
+<nav class="navbar navbar-expand-lg" data-source="site">
   <div class="container" style="padding-top: 0px !important;">
     <a class="navbar-brand navbar-logo" href="index.html">
-      <img src="images/ui/logo.jpg" alt="logo" class="logo-1" width="45px" height="45px">
-      <b> 中山網路程式設計研究社</b>
+      <img alt="logo" class="logo-1" width="45px" height="45px" data-attr-src="logo">
+      <b data-text="brand"></b>
     </a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
       aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="fas fa-bars"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto">
-        <li class="nav-item"> <a class="nav-link" href="#" data-scroll-nav="0">社團介紹</a> </li>
-        <li class="nav-item"> <a class="nav-link" href="#" data-scroll-nav="1">目的</a> </li>
-        <li class="nav-item"> <a class="nav-link" href="#" data-scroll-nav="2">課程資訊</a> </li>
-        <li class="nav-item"> <a class="nav-link" href="#" data-scroll-nav="3">本屆幹部</a> </li>
-        <li class="nav-item"> <a class="nav-link" href="#" data-scroll-nav="4">專案成果</a> </li>
-        <li class="nav-item"> <a class="nav-link" href="#" data-scroll-nav="5">參與心得</a> </li>
-        <li class="nav-item"> <a class="nav-link"
-            href="https://drive.google.com/drive/folders/1JJLTr5GX2iTMR58B1I1hC_BF900tYqzZ?usp=sharing"
-            target="_blank">社團發展(會議記錄)</a></li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-            aria-expanded="false">開放教材</a>
-          <ul class="dropdown-menu">
-            <!-- 115-1 Web全端開發入門 -->
-            <li class="dropdown-submenu">
-              <a class="dropdown-item" target="_blank" rel="noopener noreferrer"
-                href="https://drive.google.com/drive/folders/1iQlBOhjqwusp9HClQuxGmG3ZAQ73ShdS?usp=sharing"
-                style="color: black;">115-1 Web全端開發入門</a>
-            </li>
-            <!-- 115-1 從零開始寫C++ -->
-            <li class="dropdown-submenu">
-              <a class="dropdown-item" target="_blank" rel="noopener noreferrer"
-                href="https://drive.google.com/drive/folders/1lkxBiOZHzZSRATcgzIMytTCLyqn-fWqL?usp=sharing"
-                style="color: black;">115-1 從零開始寫C++</a>
-            </li>
-
-            <!-- 歷屆課程教材 (114學年度備份)
-            <li class="dropdown-submenu">
-              <a class="dropdown-item" target="_blank" rel="noopener noreferrer"
-                href="https://hackmd.io/@TycaC6flTSex7SRYOPVa9w/BJO11bh_gl/%2FsVL5m7isTuCx3dVmd2jYtA"
-                style="color: black;">114-1 Web程式設計</a>
-            </li>
-            <li class="dropdown-submenu">
-              <a class="dropdown-item" target="_blank" rel="noopener noreferrer"
-                href="https://drive.google.com/drive/folders/1-dz5bRFxktyAX6M0OzFmoVj4nsib5PO0?usp=sharing"
-                style="color: black;">114-1 從零開始學 C 語言：基礎程式設計入門</a>
-            </li>
-            <li class="dropdown-submenu">
-              <a class="dropdown-item" target="_blank" rel="noopener noreferrer"
-                href="https://drive.google.com/drive/folders/1mH4_zRawu7g3S0UszAQtdA_j-dzgPpQv?usp=sharing"
-                style="color: black;">114-2 React.js</a>
-            </li>
-            <li class="dropdown-submenu">
-              <a class="dropdown-item" target="_blank" rel="noopener noreferrer"
-                href="https://drive.google.com/drive/folders/1xNaoDw5zmLntWobwsssZcZ5Oy81FnxFB?usp=sharing"
-                style="color: black;">114-2 猴子也能學會的深度學習</a>
-            </li>
-            -->
-          </ul>
-        </li>
-        <li class="nav-item"> <a class="nav-link" href="history.html">歷代網研</a> </li>
-        <li class="nav-item"> <a class="nav-link" href="#" data-scroll-nav="7">聯絡我們</a> </li>
-      </ul>
+      <ul class="navbar-nav ml-auto"><template data-repeat="navigation">
+    <li class="nav-item" data-unless="materials"><a class="nav-link" data-text="label" data-attr-href="url" data-attr-data-scroll-nav="scroll" data-target-blank="external"></a></li>
+    <li class="nav-item dropdown" data-if="materials">
+      <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-text="label"></a>
+      <ul class="dropdown-menu" id="course-materials"></ul>
+    </li>
+  </template></ul>
     </div>
   </div>
 </nav>

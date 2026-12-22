@@ -1,113 +1,102 @@
 # 中山大學網路程式設計研究社 第十五屆官方網站
 
-本專案為國立中山大學網路程式設計研究社（NSYSUMIS Web Design Club）第十五屆官方網站原始碼。
-
----
+本專案為國立中山大學網路程式設計研究社（NSYSUMIS Web Design Club）第十五屆官方網站原始碼。網站以 GitHub Pages 提供靜態頁面，使用原生 JavaScript 讀取依主題拆分的 Minified JSON。
 
 ## 📁 專案檔案架構
 
 ```text
 NsysuWebDesignClub15th/
-├── class/                   # 課程內容資料夾（存放各學期社課詳細資訊與每週大綱）
-│   ├── class.html           # 第一學期社課詳細資訊頁面
-│   └── class2.html          # 第二學期社課詳細資訊頁面
-├── css/                     # 樣式庫資料夾
-│   ├── style.css            # 網站全域核心樣式表
-│   └── animate.css          # 動畫效果樣式庫
-├── js/                      # 前端 JavaScript 資料夾
-│   ├── include.js           # 動態引入導航列組件（navbar.html）之前端腳本
-│   ├── scrollIt.min.js      # 平滑滾動套件
-│   └── wow.min.js           # 滾動觸發動畫套件
-├── images/                  # 網站圖片資源資料夾
-│   ├── ui/                  # 全站共用素材（Logo、Favicon、FB 圖示、輪播箭頭、底紋背景等）
-│   ├── 10th/                # 第十屆（110 學年度）黑客松活動照片（110_1.jpg）
-│   ├── 11th/                # 第十一屆（111 學年度）黑客松活動照片（111_1.webp）
-│   ├── 12th/                # 第十二屆（112 學年度）黑客松活動照片（11201黑客松.webp）
-│   ├── 13th/                # 第十三屆幹部、課程與活動照片
-│   ├── 14th/                # 第十四屆幹部、講師、教授與課程照片
-│   └── 15th/                # 第十五屆專用素材目錄（預留給本屆新增之幹部與活動照片）
-├── index.html               # 社團首頁（社團簡介、社團目的、課程資訊、幹部名單、專案成果、心得分享）
-├── navbar.html              # 全站通用導航列組件
-├── history.html             # 歷代網研頁面（收錄第 9 屆至第 14 屆官方網站與歷屆幹部名錄）
-├── robots.txt               # 搜尋引擎檢索設定
-└── License.txt              # 專案授權條款
+├── data/
+│   ├── source/              # 可直接閱讀、編輯的 JSON 原始資料
+│   │   ├── site.json        # 社團名稱、導覽列、學期選單、教材與社群設定
+│   │   ├── news.json        # 最新消息與輪播內容
+│   │   ├── home.json        # 指導教授與社團目的
+│   │   ├── courses/         # 各學期課程、講師、日期與每週大綱
+│   │   ├── staff/           # 各屆幹部資料
+│   │   ├── members/         # 各學期報名名單
+│   │   ├── experiences/     # 各學年度參與心得
+│   │   ├── projects.json    # 歷屆黑客松成果
+│   │   ├── history.json     # 歷屆網站與幹部名單
+│   │   ├── hackathons/      # 活動內容、題目與照片清單
+│   │   └── records.json     # 社課紀錄（目前停用）
+│   ├── dist/                # 自動產生的壓縮 JSON（含內容雜湊的檔名）
+│   └── manifest.json        # 自動產生的資料索引與 CDN 設定
+├── scripts/
+│   └── build-data.mjs       # 產生壓縮 JSON 與索引
+├── class/                   # 課程詳細資訊與每週大綱頁面
+│   ├── class.html
+│   └── class2.html
+├── css/                     # 全站原有樣式與動畫表
+├── js/
+│   ├── data-loader.js       # JSON 載入、快取、備援及 HTML 範本渲染
+│   ├── include.js           # 共用導覽列載入與初始化
+│   ├── scrollIt.min.js
+│   └── wow.min.js
+├── images/                  # 原有圖片素材，依屆數及全站共用素材分類
+├── index.html               # 社團首頁
+├── navbar.html              # 共用導覽列範本
+├── history.html             # 歷屆網研
+├── 115_1_hak.html           # 115-1 黑客松活動詳細頁
+├── robots.txt
+└── License.txt
 ```
 
----
+## 💡 資料維護與發布
 
-## 💡 架構說明與設計規範
+1. 編輯對應的 `data/source/*.json` 或子資料夾內的 JSON。
+2. 執行 `node scripts/build-data.mjs`，自動更新 `data/dist/` 和 `data/manifest.json`。需要 Node.js 18 以上版本，無須安裝 npm 套件。
+3. 透過本機 HTTP 伺服器預覽，確認網頁顯示與互動功能。
+4. 將原始資料、產生的壓縮檔案和索引一起提交到 GitHub。GitHub Pages 發布後，網站就能讀取新資料。
 
-### 1. 課程內容管理（`class/` 資料夾）
-* **課程內容存放**：各學期的詳細社課資訊、講師介紹與每週教學大綱皆統一放置於 `class/` 資料夾內（如 `class/class.html`、`class/class2.html`）。
-* **首頁連結串接**：首頁 `index.html` 的「課程資訊」區塊可直接導向 `class/` 資料夾內的對應課程頁面，利於內容分流維護。
+HTML 內的 `data-source` 指向索引中的資料名稱，例如 `courses/115-1`。以 `data-text`、`data-name`、`data-attr-*` 及 `<template data-repeat>` 將 JSON 欄位填入網頁。內文若需要換行或程式碼格式，可使用 `data-rich` 支援的基本行內標籤，例如 `<br>`、`<strong>` 和 `<code>`。
 
-### 2. 圖片素材分類規範（`images/` 資料夾）
-* **全站共用素材 (`images/ui/`)**：存放全站通用之 Logo、Favicon、社群按鈕圖示、輪播箭頭與樣式背景底紋。
-* **歷屆成果依屆數分流 (`images/10th/` ~ `14th/`)**：過往屆數的黑客松回顧照、幹部照依屆數各自收納，根目錄不再散落孤立圖片檔。
-* **本屆獨立空間 (`images/15th/`)**：預留給第 15 屆日後放置新幹部合照、新社課封面等素材，讓專案結構長久維持整潔。
+### 課程與學期設定
 
-### 3. 歷屆成果與歷史網站整合
-* **連結至各屆獨立網站**：為避免專案累積過多舊檔案，歷屆期末活動成果（黑客松競賽、歷屆作品）均直接以外部超連結指向對應屆數的 GitHub Pages 官方網站：
-  * **114 學年度**：[第十四屆官方網站](https://nsysuwebdesignclub-org.github.io/NsysuWebDesignClub14th/)
-  * **113 學年度**：[第十三屆官方網站](https://nsysuwebdesignclub-org.github.io/NsysuWebDesignClub13th/)
-  * **112 學年度**：[第十二屆官方網站](https://nsysuwebdesignclub-org.github.io/NsysuWebDesignClub12th/)
-* **輕量化維護**：本專案僅保留第 15 屆運作所需之檔案，保持專案乾淨且易於交接。
+- `data/source/courses/115-1.json` 同時提供首頁課程卡片、課程詳細頁及導覽列教材連結的資料。
+- `data/source/site.json` 的 `semesters` 控制首頁學期選單的顯示，`materialCourses` 依課程 ID 設定教材選單與順序。
+- 第二學期課程及報名名單保留既有的資料，預設隱藏。正式開放前請更新該學期資料，並設定 `semesters` 中對應的 `visible` 為 `true`。
+- 在 `data/source/records.json` 將 `published` 改為 `true`，即可開放目前隱藏的社課紀錄區。請先更新欲公開的簡報內容。
+- 社員心得依學年度拆分，首次點選指定年度時才下載該年度資料。
 
-### 4. 通用導航列機制（`navbar.html` + `js/include.js`）
-* 全站導航列透過 `js/include.js` 動態非同步載入 `navbar.html`。
-* 若需新增或調整頂部導航連結（例如外部教材連結、各區塊錨點），只需修改 `navbar.html` 一處，全站頁面即同步生效。
+### CDN、版本與備援
 
-### 5. 🔒 個資隱私保護與姓名編碼機制（防網路爬蟲）
+`data/manifest.json` 由本站讀取，記錄每份資料的路徑、SHA-256 與 CDN 使用設定。公開且較穩定的內容優先從 jsDelivr 載入。
 
-#### 📌 設計目的與背景
-網站中包含社團幹部、講師及「社課報名名單」之真實姓名。為保護社員與幹部的**個人資料隱私**，避免姓名直接以純文字（Plaintext）形式暴露於 HTML 靜態原始碼中，被網路自動化爬蟲（Scrapers）、搜尋引擎索引或惡意機器人隨意抓取與收錄，本站採用前端編碼與動態還原機制。
+```text
+https://cdn.jsdelivr.net/gh/NsysuWebDesignClub-ORG/NsysuWebDesignClub15th@main/data/dist/<資料檔>.<內容雜湊>.min.json
+```
 
-#### ⚙️ 實現原理
-* **HTML 原始碼層級**：所有真實姓名均不直接寫出中文字，改用自訂的 `<span class="enc" data-n="Base64編碼字串"></span>` 標籤替換。
-* **瀏覽器渲染層級**：在 `index.html` 頁面載入完成（`DOMContentLoaded` 事件觸發）時，透過原生的 `TextDecoder` 與 `atob()` 自動將 UTF-8 編碼還原為真實姓名並填入畫面：
-  ```javascript
-  document.querySelectorAll(".enc").forEach((el) => {
-    try {
-      const bin = atob(el.dataset.n);
-      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-      el.textContent = new TextDecoder("utf-8").decode(bytes);
-    } catch (e) {
-      /* 解碼失敗維持空白，不影響頁面其餘內容 */
-    }
-  });
-  ```
-* **報名課程與系級**：社課名稱（如「Web全端開發入門」、「從零開始寫C++」）與學期系級為公開課程資訊，不具個資識別敏感性，維持明文以保持結構清晰。
+每次資料變更都會自動產生不同檔名，即使 CDN 仍快取舊版，也能依新索引取得正確檔案。若 CDN 載入失敗、逾時或檔案雜湊不符，將改讀 GitHub Pages 中同版本的壓縮 JSON。每個頁面會共用相同資料的載入 Promise。
 
-#### 🛠️ 後續維護：如何為新名單進行編碼
-若未來學期需更換或新增名單，請先將姓名轉換為 UTF-8 Base64 字串後填入 `data-n` 屬性中：
-* **Node.js**：
-  ```javascript
-  Buffer.from("學生姓名", "utf-8").toString("base64");
-  ```
-* **Python**：
-  ```python
-  import base64
-  base64.b64encode("學生姓名".encode("utf-8")).decode("ascii")
-  ```
-* **瀏覽器 Console**：
-  ```javascript
-  btoa(encodeURIComponent("學生姓名").replace(/%([0-9A-F]{2})/g, (m, p) => String.fromCharCode('0x' + p)))
-  ```
+最新消息、全站設定、社課紀錄和報名名單均使用同源 JSON。開發時透過 localhost 或 127.0.0.1 預覽，所有資料直接由本機 HTTP 伺服器提供。
 
-#### ⚠️ 注意事項與防護邊界說明
-1. **編碼 vs. 加密**：此機制本質為 **Base64 混淆編碼**，並非包含金鑰的強密碼學加密（如 AES/RSA）。
-2. **防護範圍**：能有效阻擋**直接檢視原始碼（View Source / Ctrl+U）搜尋姓名**、**一般靜態 HTML 網路爬蟲**與**搜尋引擎文字檢索**。
-3. **技術限制**：若訪問者具備前端開發背景，透過瀏覽器開發者工具（DevTools / F12）檢視已執行 JS 的動態 DOM 樹，或是分析 JS 解碼邏輯，仍能取得還原資料。此機制屬於**強化個人隱私防禦的前端過濾措施**。
+### 圖片素材分類規範
 
----
+- `images/ui/` 存放全站共用的 Logo、Favicon、社群圖示、輪播箭頭與樣式背景底紋。
+- `images/10th/` ～ `images/14th/` 存放歷屆黑客松回顧照及活動照片。
+- `images/15th/` 存放本屆幹部、社課及活動照片。
+
+JSON 中的圖片及站內頁面路徑以網站根目錄為基準。例如 `images/15th/cm1.webp`，在首頁與 `class/` 子目錄都可以正常載入。
+
+## 🔒 個資與姓名編碼
+
+社員報名名單已依學期拆成 JSON，每筆包含編號、UTF-8 Base64 編碼姓名、系級及報名課程清單。現有的編碼姓名保留原值，其餘名單中的姓名亦使用相同方式編碼，瀏覽器載入資料後會自動解碼顯示。
+
+新增資料時，可以使用 Node.js 將姓名轉換成 Base64 後填入 `nameBase64` 欄位。
+
+```javascript
+Buffer.from("學生姓名", "utf-8").toString("base64")
+```
+
+Base64 為可還原的編碼，公開 GitHub 儲存庫及網站上的 JSON 仍可被讀取。報名名單由本站提供，避免透過 jsDelivr 的長期檔案快取發布。移除任何公開資料前，也應考量 Git 的歷史版本與既有快取。
 
 ## 🚀 本地開發與預覽
 
-由於專案使用 `js/include.js` 以 `fetch()` 非同步加載 `navbar.html`，本地預覽請透過本機 HTTP 伺服器開啟（避免直接以 `file:///` 開啟造成 CORS 限制）：
+本站使用 `fetch()` 非同步載入導覽列及 JSON，請透過本機 HTTP 伺服器開啟。
 
-使用 Python 快速啟動伺服器：
 ```bash
-# Python 3
+node scripts/build-data.mjs
 python -m http.server 8000
 ```
-開啟瀏覽器訪問 `http://localhost:8000` 即可預覽網站。
+
+開啟瀏覽器訪問 [http://localhost:8000](http://localhost:8000) 即可預覽網站。

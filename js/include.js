@@ -30,6 +30,23 @@ class HTMLInclude {
       const html = await response.text();
       container.innerHTML = html;
 
+      const navbar = container.querySelector('[data-source="site"]');
+      if (navbar) {
+        await SiteData.hydrate(navbar, { reportError: false });
+        try {
+          await this.loadMaterials(container);
+        } catch (error) {
+          console.error('載入教材選單失敗:', error);
+          const menu = container.querySelector('#course-materials');
+          if (menu) {
+            const status = document.createElement('li');
+            status.className = 'dropdown-item text-muted';
+            status.textContent = '教材連結暫時無法載入';
+            menu.replaceChildren(status);
+          }
+        }
+      }
+
       // 自動依所在頁面修復導航列的 Logo、圖片與各項連結
       this.fixNavbarLinks(container);
 
@@ -59,18 +76,39 @@ class HTMLInclude {
     }
   }
 
+  static async loadMaterials(container) {
+    const menu = container.querySelector('#course-materials');
+    if (!menu) return;
+
+    const site = await SiteData.load('site');
+    const semesters = [...new Set(site.materialCourses.map(id => id.split('-').slice(0, 2).join('-')))];
+    const datasets = await Promise.all(semesters.map(semester => SiteData.load('courses/' + semester)));
+    const courses = datasets.flatMap(dataset => dataset.courses);
+
+    for (const id of site.materialCourses) {
+      const course = courses.find(item => item.id === id);
+      if (!course?.materialUrl) continue;
+      const li = document.createElement('li');
+      li.className = 'dropdown-submenu';
+      const link = document.createElement('a');
+      link.className = 'dropdown-item';
+      link.href = SiteData.assetUrl(course.materialUrl);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.color = 'black';
+      link.textContent = id.split('-').slice(0, 2).join('-') + ' ' + course.title;
+      li.append(link);
+      menu.append(li);
+    }
+  }
+
   static fixNavbarLinks(container) {
     const { rootPrefix, isIndex } = this.getPathInfo();
 
-    // 1. 修正 Logo 連結與圖片路徑（避免在 /class/ 等子資料夾中 404）
+    // 1. 修正 Logo 連結（圖片由資料載入器解析為網站根目錄）
     const logoLink = container.querySelector('.navbar-brand.navbar-logo');
     if (logoLink) {
       logoLink.setAttribute('href', rootPrefix + 'index.html');
-    }
-
-    const logoImg = container.querySelector('.navbar-brand.navbar-logo img');
-    if (logoImg) {
-      logoImg.setAttribute('src', rootPrefix + 'images/ui/logo.jpg');
     }
 
     // 2. 修正「歷代網研」連結路徑
@@ -140,7 +178,7 @@ class HTMLInclude {
   static initializeScrollEvents(rootPrefix = '') {
     if (typeof $ === 'undefined') return;
 
-    const logoSrc = rootPrefix + 'images/ui/logo.jpg';
+    const logoSrc = $('.navbar-logo img').attr('src') || rootPrefix + 'images/ui/logo.jpg';
     $(window).off("scroll.navbar").on("scroll.navbar", function () {
       var bodyScroll = $(window).scrollTop(),
         navbar = $(".navbar");
@@ -152,7 +190,7 @@ class HTMLInclude {
         $('.navbar-logo img').attr('src', logoSrc);
         navbar.removeClass("nav-scroll");
       }
-    });
+    }).trigger('scroll');
   }
 }
 

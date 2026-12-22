@@ -1,0 +1,105 @@
+{
+  "awards": [
+    {
+      "title": "Web Kahoot 得獎",
+      "photos": [
+        {
+          "image": "images/15th/上學期黑客松/WEB kahoot1.webp",
+          "alt": "Web Kahoot 得獎者：吳英綺"
+        },
+        {
+          "image": "images/15th/上學期黑客松/WEB kahoot2.webp",
+          "alt": "Web Kahoot 得獎者：林立勳"
+        },
+        {
+          "image": "images/15th/上學期黑客松/WEB kahoot3.webp",
+          "alt": "Web Kahoot 得獎者：劉郁雅"
+        }
+      ],
+      "winners": "得獎名單：吳英綺、林立勳、劉郁雅",
+      "carouselId": "awards0"
+    },
+    {
+      "title": "C++ Kahoot 得獎",
+      "photos": [
+        {
+          "image": "images/15th/上學期黑客松/C++ kahoot1.webp",
+          "alt": "C++ Kahoot 得獎者：洪晨雅"
+        },
+        {
+          "image": "images/15th/上學期黑客松/C++ kahoot2.webp",
+          "alt": "C++ Kahoot 得獎者：吳英綺"
+        },
+        {
+          "image": "images/15th/上學期黑客松/C++ kahoot3.webp",
+          "alt": "C++ Kahoot 得獎者：江子恩"
+        }
+      ],
+      "winners": "得獎名單：洪晨雅、吳英綺、江子恩",
+      "carouselId": "awards1"
+    },
+    {
+      "title": "Web 實作得獎",
+      "photos": [
+        {
+          "image": "images/15th/上學期黑客松/Web 實作 1.webp",
+          "alt": "Web 實作 得獎者：林立勳"
+        },
+        {
+          "image": "images/15th/上學期黑客松/Web 實作 2.webp",
+          "alt": "Web 實作 得獎者：吳英綺"
+        },
+        {
+          "image": "images/15th/上學期黑客松/Web 實作 3.webp",
+          "alt": "Web 實作 得獎者：江子恩"
+        }
+      ],
+      "winners": "得獎名單：林立勳、吳英綺、江子恩",
+      "carouselId": "awards2"
+    },
+    {
+      "title": "C++ 實作得獎",
+      "photos": [
+        {
+          "image": "images/15th/上學期黑客松/C++ 實作.webp",
+          "alt": "C++ 實作 得獎者：洪晨雅"
+        }
+      ],
+      "winners": "得獎名單：洪晨雅"
+    }
+  ],
+  "highlights": [
+    {
+      "image": "images/15th/上學期黑客松/大合照.webp",
+      "alt": "115-1 網研期末黑客松大合照"
+    },
+    {
+      "image": "images/15th/上學期黑客松/花絮照片1.webp",
+      "alt": "花絮照片"
+    },
+    {
+      "image": "images/15th/上學期黑客松/花絮照片2.webp",
+      "alt": "花絮照片"
+    },
+    {
+      "image": "images/15th/上學期黑客松/花絮照片3.webp",
+      "alt": "花絮照片"
+    },
+    {
+      "image": "images/15th/上學期黑客松/花絮照片4.webp",
+      "alt": "花絮照片"
+    },
+    {
+      "image": "images/15th/上學期黑客松/花絮照片5.webp",
+      "alt": "花絮照片"
+    },
+    {
+      "image": "images/15th/上學期黑客松/花絮照片6.webp",
+      "alt": "花絮照片"
+    },
+    {
+      "image": "images/15th/上學期黑客松/花絮照片7.webp",
+      "alt": "花絮照片"
+    }
+  ]
+}

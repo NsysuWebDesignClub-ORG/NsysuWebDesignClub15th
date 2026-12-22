@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "cdnBase": "https://cdn.jsdelivr.net/gh/NsysuWebDesignClub-ORG/NsysuWebDesignClub15th@main/",
+  "files": {
+    "courses/115-1": {
+      "path": "data/dist/courses/115-1.6623f4d1e206736f.min.json",
+      "sha256": "6623f4d1e206736f44b84add370732c42f1379e04a8c9f757fe6e24df3f7434d",
+      "cdn": true
+    },
+    "courses/115-2": {
+      "path": "data/dist/courses/115-2.ca192774618d94a3.min.json",
+      "sha256": "ca192774618d94a384d4cc514d838642f87a0b4effffb7ea1c426451328d1e31",
+      "cdn": true
+    },
+    "experiences/111": {
+      "path": "data/dist/experiences/111.60a46dc2ba93c2fe.min.json",
+      "sha256": "60a46dc2ba93c2fedb631569527d212a0baa6ab5ed01fb49ab2573bd62c6a512",
+      "cdn": true
+    },
+    "experiences/112": {
+      "path": "data/dist/experiences/112.6c6a9923ccad5eaa.min.json",
+      "sha256": "6c6a9923ccad5eaacfd2f168d4b6d55dc0375240930ad48fa11e8ce751aeee30",
+      "cdn": true
+    },
+    "experiences/113": {
+      "path": "data/dist/experiences/113.bb8153b20d885456.min.json",
+      "sha256": "bb8153b20d885456b7ae3ef71d554b7229a912cf18b7c1dad7c4d3e7ca4c2b7f",
+      "cdn": true
+    },
+    "experiences/114": {
+      "path": "data/dist/experiences/114.986ca5c4bbba6ee7.min.json",
+      "sha256": "986ca5c4bbba6ee7eac9d6f5fb8573bdff621dade196d521c622862787fbfafc",
+      "cdn": true
+    },
+    "hackathons/115-1/event": {
+      "path": "data/dist/hackathons/115-1/event.549d5448c1de8e9a.min.json",
+      "sha256": "549d5448c1de8e9a67fc1c7c186438acc7a1680ecea2c19825fee9d23fee4454",
+      "cdn": true
+    },
+    "hackathons/115-1/gallery": {
+      "path": "data/dist/hackathons/115-1/gallery.aa790fd67d1fbdd9.min.json",
+      "sha256": "aa790fd67d1fbdd942de856f10f1c663685ae7f2f12ca4cb3048f88c64f368da",
+      "cdn": true
+    },
+    "hackathons/115-1/questions": {
+      "path": "data/dist/hackathons/115-1/questions.86761085ce89a7a8.min.json",
+      "sha256": "86761085ce89a7a8019c6bc849da154cc86c5fca910524be1db6f11bb06170fa",
+      "cdn": true
+    },
+    "history": {
+      "path": "data/dist/history.e34e5f0ee6066eab.min.json",
+      "sha256": "e34e5f0ee6066eab618331732fe8a416bc3b1c26c75a612adc7670d999f75cad",
+      "cdn": true
+    },
+    "home": {
+      "path": "data/dist/home.e9f3e3aa4163f758.min.json",
+      "sha256": "e9f3e3aa4163f758b43eaa212f88bb2582c14894cffdaf3b76d3b3da7a81b0c5",
+      "cdn": true
+    },
+    "members/115-1": {
+      "path": "data/dist/members/115-1.000b6f3788ccc0c3.min.json",
+      "sha256": "000b6f3788ccc0c3cd61eb5c8b109f0195cec70227455caebeef08b2a52e445c",
+      "cdn": false
+    },
+    "members/115-2": {
+      "path": "data/dist/members/115-2.122845b5d23580e3.min.json",
+      "sha256": "122845b5d23580e3b1b2ea4f879e0a0cf448378e1d5425907474a35f69bec1f3",
+      "cdn": false
+    },
+    "news": {
+      "path": "data/dist/news.5ba0509897dc02c2.min.json",
+      "sha256": "5ba0509897dc02c2ed42d9ab63082dcd304ff9766a9517621008236583828a7a",
+      "cdn": false
+    },
+    "projects": {
+      "path": "data/dist/projects.06645ee15b5996cc.min.json",
+      "sha256": "06645ee15b5996cc4a2da1409165f0670e0dd756e7493badb2ac084d27593c07",
+      "cdn": true
+    },
+    "records": {
+      "path": "data/dist/records.130dbdfc9ecc5c5c.min.json",
+      "sha256": "130dbdfc9ecc5c5cd60d970f1e6c05d52d69d0bb7e0facb273d8b6ebf31057bd",
+      "cdn": false
+    },
+    "site": {
+      "path": "data/dist/site.f17023e20a96fcef.min.json",
+      "sha256": "f17023e20a96fcefbed93db43cc09530496d0091448db4bfebabe4c4bdb04d8f",
+      "cdn": false
+    },
+    "staff/15th": {
+      "path": "data/dist/staff/15th.1d1a201e6b92099e.min.json",
+      "sha256": "1d1a201e6b92099e66b6fef0380a5388514d154efea14954d5813a396677a653",
+      "cdn": true
+    }
+  }
+}
