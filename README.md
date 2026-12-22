@@ -26,12 +26,15 @@ NsysuWebDesignClub15th/
 ├── class/                   # 課程詳細資訊與每週大綱頁面
 │   ├── class.html
 │   └── class2.html
-├── css/                     # 全站原有樣式與動畫表
+├── css/
+│   ├── site.css             # 共用配色、導覽與頁尾樣式
+│   ├── home.css             # 首頁版面
+│   └── pages.css            # 課程、歷屆網研與黑客松版面
 ├── js/
 │   ├── data-loader.js       # JSON 載入、快取、備援及 HTML 範本渲染
-│   ├── include.js           # 共用導覽列載入與初始化
-│   ├── scrollIt.min.js
-│   └── wow.min.js
+│   ├── include.js           # 共用導覽列和教材載入
+│   ├── navigation.js        # 導覽選單與錨點狀態
+│   └── home.js              # 首頁學期、心得及輪播切換
 ├── images/                  # 原有圖片素材，依屆數及全站共用素材分類
 ├── index.html               # 社團首頁
 ├── navbar.html              # 共用導覽列範本

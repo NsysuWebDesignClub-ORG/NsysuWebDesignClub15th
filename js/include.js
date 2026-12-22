@@ -33,6 +33,7 @@ class HTMLInclude {
       const navbar = container.querySelector('[data-source="site"]');
       if (navbar) {
         await SiteData.hydrate(navbar, { reportError: false });
+        this.fixNavbarLinks(container);
         try {
           await this.loadMaterials(container);
         } catch (error) {
@@ -40,39 +41,22 @@ class HTMLInclude {
           const menu = container.querySelector('#course-materials');
           if (menu) {
             const status = document.createElement('li');
-            status.className = 'dropdown-item text-muted';
+            status.className = 'nav-dropdown-link text-muted';
             status.textContent = '教材連結暫時無法載入';
             menu.replaceChildren(status);
           }
         }
       }
 
-      // 自動依所在頁面修復導航列的 Logo、圖片與各項連結
-      this.fixNavbarLinks(container);
-
-      // 執行載入的 HTML 中的 script 標籤
-      const scripts = container.querySelectorAll('script');
-      scripts.forEach(script => {
-        const newScript = document.createElement('script');
-        if (script.src) {
-          newScript.src = script.src;
-        } else {
-          newScript.textContent = script.textContent;
-        }
-        script.parentNode.removeChild(script);
-        document.head.appendChild(newScript);
-      });
-
-      // 初始化下拉選單與滾動事件
-      this.initializeComponents();
-
     } catch (error) {
       console.error('載入導航列失敗:', error);
       container.innerHTML = `
-        <div class="alert alert-warning" role="alert" style="margin: 10px;">
-          <i class="fas fa-exclamation-triangle"></i> 載入導航列失敗，請重新整理頁面
+        <div class="home-notice" role="alert">
+          載入導航列失敗，請重新整理頁面
         </div>
       `;
+    } finally {
+      container.classList.remove('loading');
     }
   }
 
@@ -89,13 +73,11 @@ class HTMLInclude {
       const course = courses.find(item => item.id === id);
       if (!course?.materialUrl) continue;
       const li = document.createElement('li');
-      li.className = 'dropdown-submenu';
       const link = document.createElement('a');
-      link.className = 'dropdown-item';
+      link.className = 'nav-dropdown-link';
       link.href = SiteData.assetUrl(course.materialUrl);
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.style.color = 'black';
       link.textContent = id.split('-').slice(0, 2).join('-') + ' ' + course.title;
       li.append(link);
       menu.append(li);
@@ -121,77 +103,17 @@ class HTMLInclude {
     scrollNavLinks.forEach(link => {
       const scrollIndex = link.getAttribute('data-scroll-nav');
       if (!isIndex) {
-        // 在非首頁（如 history.html, class/class.html, class/class2.html 等）
-        // 必須移除 data-scroll-nav，避免本頁引入的 scrollIt.js 攔截點擊 (preventDefault) 導致無法跳轉
+        // 非首頁的區塊連結指回首頁對應錨點。
         link.removeAttribute('data-scroll-nav');
         // 設定標準跳轉網址，指回首頁對應錨點
         link.setAttribute('href', `${rootPrefix}index.html?data-scroll-index=${scrollIndex}#${scrollIndex}`);
       } else {
-        // 在首頁，設置 href 錨點便於直接跳轉或無 JS 降級
+        // 在首頁使用原生錨點跳轉。
         link.setAttribute('href', `#${scrollIndex}`);
       }
     });
   }
 
-  static initializeComponents() {
-    // 重新初始化 Bootstrap 下拉選單
-    if (typeof bootstrap !== 'undefined') {
-      const dropdowns = document.querySelectorAll('.dropdown-toggle');
-      dropdowns.forEach(dropdown => {
-        new bootstrap.Dropdown(dropdown);
-      });
-    }
-
-    // 初始化多層下拉選單
-    this.initializeSubmenu();
-
-    // 重新綁定滾動時 Logo 替換路徑
-    const { rootPrefix } = this.getPathInfo();
-    this.initializeScrollEvents(rootPrefix);
-  }
-
-  static initializeSubmenu() {
-    if (typeof $ === 'undefined') return;
-
-    // 手機版本的多層下拉選單處理
-    $('.dropdown-submenu').off('click').on('click', function(e) {
-      if ($(window).width() <= 991) {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const $submenu = $(this).find('.dropdown-menu').first();
-        if ($submenu.is(':visible')) {
-          $submenu.slideUp(200);
-        } else {
-          $('.dropdown-submenu .dropdown-menu').slideUp(200);
-          $submenu.slideDown(200);
-        }
-      }
-    });
-
-    // 點擊子選單項目時不關閉選單
-    $('.dropdown-submenu .dropdown-menu .dropdown-item').off('click').on('click', function(e) {
-      e.stopPropagation();
-    });
-  }
-
-  static initializeScrollEvents(rootPrefix = '') {
-    if (typeof $ === 'undefined') return;
-
-    const logoSrc = $('.navbar-logo img').attr('src') || rootPrefix + 'images/ui/logo.jpg';
-    $(window).off("scroll.navbar").on("scroll.navbar", function () {
-      var bodyScroll = $(window).scrollTop(),
-        navbar = $(".navbar");
-
-      if (bodyScroll > 50) {
-        $('.navbar-logo img').attr('src', logoSrc);
-        navbar.addClass("nav-scroll");
-      } else {
-        $('.navbar-logo img').attr('src', logoSrc);
-        navbar.removeClass("nav-scroll");
-      }
-    }).trigger('scroll');
-  }
 }
 
 // 相容大寫小寫調用
